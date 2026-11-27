@@ -11,6 +11,11 @@ struct CavinCardApp: App {
         appearance.shadowColor = UIColor(red: 212 / 255, green: 178 / 255, blue: 114 / 255, alpha: 0.22)
         UITabBar.appearance().standardAppearance = appearance
         UITabBar.appearance().scrollEdgeAppearance = appearance
+
+        if CommandLine.arguments.contains("--save-contact") {
+            AppRouter.shared.selectedTab = .setup
+            AppRouter.shared.showContactSheet = true
+        }
     }
 
     var body: some Scene {
