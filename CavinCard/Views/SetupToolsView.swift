@@ -115,6 +115,24 @@ struct SetupToolsView: View {
                             }
                             .buttonStyle(.plain)
 
+                            Link(destination: URL(string: "https://apps.apple.com/us/app/nfc-tools/id1252962749")!) {
+                                HStack(spacing: 8) {
+                                    Image(systemName: "arrow.up.right.square")
+                                        .font(.system(size: 14, weight: .semibold))
+                                    Text("OPEN FREE NFC TOOLS IN APP STORE")
+                                        .font(CavinTheme.condensed(13.5, weight: .bold))
+                                        .tracking(1.5)
+                                }
+                                .foregroundStyle(CavinTheme.goldBright)
+                                .frame(maxWidth: .infinity, minHeight: 44)
+                                .background(CavinTheme.surface)
+                                .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 9, style: .continuous)
+                                        .stroke(CavinTheme.goldLine, lineWidth: 1)
+                                )
+                            }
+
                             statusBanner
                         }
                     }

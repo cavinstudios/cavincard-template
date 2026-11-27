@@ -65,7 +65,12 @@ extension NFCWriterService: NFCNDEFReaderSessionDelegate {
                     self.state = .idle
                 }
             } else if case .scanning = self.state {
-                self.state = .error(error.localizedDescription)
+                let raw = error.localizedDescription
+                if raw.lowercased().contains("entitlement") || raw.lowercased().contains("capability") {
+                    self.state = .error("In-app CoreNFC requires a paid Apple Developer account. Tap 'Open Free NFC Tools in App Store' above to write blank NTAG213/215 tags right now.")
+                } else {
+                    self.state = .error(raw)
+                }
             }
         }
     }

@@ -42,7 +42,6 @@
 		2854E3083DC801A8BCD78520 /* CavinCard.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CavinCard.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		6857B8D19264E9120F664D60 /* OpenExecutiveCardIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenExecutiveCardIntent.swift; sourceTree = "<group>"; };
 		6DEDC21EFD6758D4BD45725A /* BrightnessManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrightnessManager.swift; sourceTree = "<group>"; };
-		9B95491209153BFBD5579CC0 /* CavinCard.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CavinCard.entitlements; sourceTree = "<group>"; };
 		B0DE9E6329954D5F75FA6197 /* CavinTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CavinTheme.swift; sourceTree = "<group>"; };
 		B5F3714FB831B0D77876274F /* SetupToolsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupToolsView.swift; sourceTree = "<group>"; };
 		B94C5D4A9A9E6D66414B7ADE /* ExecutiveCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExecutiveCardView.swift; sourceTree = "<group>"; };
@@ -134,7 +133,6 @@
 			isa = PBXGroup;
 			children = (
 				03E09A8BC5FB50F4E7C6F5F7 /* Assets.xcassets */,
-				9B95491209153BFBD5579CC0 /* CavinCard.entitlements */,
 				F09C40886B1D1E301ACCE6B9 /* CavinCardApp.swift */,
 				BD538F2F7024C572D92ABD2B /* Info.plist */,
 				3CFF8311AE4645DE245D64F2 /* Intents */,
@@ -195,11 +193,11 @@
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					04F37D6999FEABCA7E05CD58 = {
-						DevelopmentTeam = "";
+						DevelopmentTeam = A8CG4FRCR6;
 						ProvisioningStyle = Automatic;
 					};
 					5EC88D35A6C1005236E15624 = {
-						DevelopmentTeam = "";
+						DevelopmentTeam = A8CG4FRCR6;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -296,7 +294,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = CavinCard/CavinCard.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				INFOPLIST_FILE = CavinCard/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -313,7 +310,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = CavinCard/CavinCard.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				INFOPLIST_FILE = CavinCard/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -365,7 +361,7 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = A8CG4FRCR6;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -429,7 +425,7 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = A8CG4FRCR6;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
