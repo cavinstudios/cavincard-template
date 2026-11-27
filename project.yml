@@ -1,0 +1,76 @@
+name: CavinCard
+options:
+  bundleIdPrefix: com.cavinspecializedtransport
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: "1"
+    SUPPORTS_MACCATALYST: NO
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+targets:
+  CavinCard:
+    type: application
+    platform: iOS
+    sources:
+      - path: CavinCard
+    entitlements:
+      path: CavinCard/CavinCard.entitlements
+      properties:
+        com.apple.developer.nfc.readersession.formats:
+          - NDEF
+          - TAG
+    info:
+      path: CavinCard/Info.plist
+      properties:
+        CFBundleDisplayName: Cavin Card
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIUserInterfaceStyle: Dark
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NFCReaderUsageDescription: Write the Cavin Specialized Transport executive profile URL onto a separate blank NTAG213 or NTAG215 NFC business card or sticker.
+        NSContactsUsageDescription: Save Chris Cavin's executive contact card to iOS Contacts so you can set it as My Card for Apple NameDrop.
+        CFBundleURLTypes:
+          - CFBundleURLName: com.cavinspecializedtransport.cavincard
+            CFBundleURLSchemes:
+              - cavincard
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cavinspecializedtransport.cavincard
+        INFOPLIST_FILE: CavinCard/Info.plist
+  CavinCardTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: CavinCardTests
+    dependencies:
+      - target: CavinCard
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cavinspecializedtransport.cavincard.tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  CavinCard:
+    build:
+      targets:
+        CavinCard: all
+        CavinCardTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - CavinCardTests
