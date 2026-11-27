@@ -41,4 +41,11 @@ final class CavinCardTests: XCTestCase {
         let features = detector.features(in: ciImage).compactMap { $0 as? CIQRCodeFeature }
         XCTAssertEqual(features.first?.messageString, ExecutiveIdentity.profileURLString)
     }
+
+    func testCustomContactPosterAssetLoadsAtFullResolution() throws {
+        let poster = try XCTUnwrap(UIImage(named: "ContactPoster"), "ContactPoster asset missing from bundle")
+        let cg = try XCTUnwrap(poster.cgImage)
+        XCTAssertEqual(cg.width, 1290)
+        XCTAssertEqual(cg.height, 2796)
+    }
 }
