@@ -1,4 +1,17 @@
 import AppIntents
+import UIKit
+
+struct TapBeamLiveCardIntent: AppIntent {
+    static var title: LocalizedStringResource = "Tap-Beam Executive Card"
+    static var description = IntentDescription("Opens Chris Cavin's live obsidian-and-gold card directly in Safari so bringing two iPhones together beams our custom web card.")
+    static var openAppWhenRun: Bool = true
+
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        await UIApplication.shared.open(ExecutiveIdentity.profileURL)
+        return .result()
+    }
+}
 
 struct OpenExecutiveCardIntent: AppIntent {
     static var title: LocalizedStringResource = "Open Chris Cavin Card"
@@ -41,6 +54,15 @@ struct WriteExecutiveNFCIntent: AppIntent {
 
 struct CavinCardShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
+        AppShortcut(
+            intent: TapBeamLiveCardIntent(),
+            phrases: [
+                "Beam my card with \(.applicationName)",
+                "Tap beam card with \(.applicationName)",
+            ],
+            shortTitle: "Tap-Beam Live Card",
+            systemImageName: "iphone.radiowaves.left.and.right"
+        )
         AppShortcut(
             intent: OpenExecutiveCardIntent(),
             phrases: [

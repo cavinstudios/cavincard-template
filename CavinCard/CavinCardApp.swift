@@ -15,6 +15,8 @@ struct CavinCardApp: App {
         if CommandLine.arguments.contains("--save-contact") {
             AppRouter.shared.selectedTab = .setup
             AppRouter.shared.showContactSheet = true
+        } else if CommandLine.arguments.contains("--poster") {
+            AppRouter.shared.selectedTab = .setup
         }
     }
 

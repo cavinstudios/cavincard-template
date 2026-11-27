@@ -27,15 +27,67 @@ struct SetupToolsView: View {
                     }
                     .padding(.top, 8)
 
-                    // Section 1: iPhone-to-iPhone Tap (AirDrop & NameDrop)
+                    // Section 1: Custom Obsidian-Gold Contact Poster (Upgrades NameDrop Visuals)
                     sectionCard(
-                        badge: "01 · IPHONE TO IPHONE",
-                        title: "AirDrop & NameDrop Tap"
+                        badge: "01 · CUSTOM NAMEDROP VISUAL",
+                        title: "Obsidian & Gold Contact Poster"
+                    ) {
+                        VStack(alignment: .leading, spacing: 12) {
+                            Text("Replace Apple's default gray NameDrop screen with our custom obsidian-and-gold Cavin Specialized Transport executive poster:")
+                                .font(.footnote)
+                                .foregroundStyle(CavinTheme.textSecondary)
+
+                            HStack(spacing: 14) {
+                                Image("ContactPoster")
+                                    .resizable()
+                                    .scaledToFit()
+                                    .frame(width: 82)
+                                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                            .stroke(CavinTheme.goldLineStrong, lineWidth: 1)
+                                    )
+
+                                VStack(alignment: .leading, spacing: 6) {
+                                    bullet("Tap Save Poster below → tap Save Image.")
+                                    bullet("Open Contacts → My Card → Contact Photo & Poster → Edit → Photos → pick this poster.")
+                                    bullet("When two iPhones tap on NameDrop, our full obsidian-gold card fills their screen.")
+                                }
+                            }
+
+                            ShareLink(
+                                item: Image("ContactPoster"),
+                                preview: SharePreview(
+                                    "Chris Cavin — Executive Contact Poster",
+                                    image: Image("ContactPoster")
+                                )
+                            ) {
+                                HStack(spacing: 10) {
+                                    Image(systemName: "photo.badge.arrow.down")
+                                        .font(.system(size: 16, weight: .semibold))
+                                    Text("SAVE CUSTOM CONTACT POSTER TO PHOTOS")
+                                        .font(CavinTheme.condensed(14.5, weight: .bold))
+                                        .tracking(1.5)
+                                        .lineLimit(1)
+                                        .minimumScaleFactor(0.85)
+                                }
+                                .foregroundStyle(Color(red: 12 / 255, green: 10 / 255, blue: 7 / 255))
+                                .frame(maxWidth: .infinity, minHeight: 50)
+                                .background(CavinTheme.brushedGoldGradient)
+                                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                            }
+                        }
+                    }
+
+                    // Section 2: iPhone-to-iPhone Tap (Safari AirDrop & NameDrop)
+                    sectionCard(
+                        badge: "02 · IPHONE TO IPHONE TAP",
+                        title: "Beam Live Card vs. NameDrop"
                     ) {
                         VStack(alignment: .leading, spacing: 10) {
+                            bullet("To open OUR interactive web card directly on their iPhone: tap 'Tap-Beam Live Card (Safari)' on tab 1, then hold the tops of both iPhones together (triggers AirDrop URL beam instead of default NameDrop).")
                             bullet("Enable Settings → General → AirDrop → Bringing Devices Together.")
-                            bullet("Save Chris's executive contact below, then open iOS Contacts → select Chris Cavin → Make This My Card for automatic NameDrop.")
-                            bullet("To beam the live obsidian-and-gold web card directly to another iPhone, open Live Card in Safari View and hold the tops of both iPhones together.")
+                            bullet("Save Chris's verified contact below and set it as My Card in Contacts so Lock Screen NameDrop carries our custom poster + clickable card URL.")
 
                             Button {
                                 router.showContactSheet = true
@@ -45,33 +97,39 @@ struct SetupToolsView: View {
                                         .font(.system(size: 16, weight: .semibold))
                                     Text("SAVE EXECUTIVE CONTACT FOR NAMEDROP")
                                         .font(CavinTheme.condensed(14.5, weight: .bold))
-                                        .tracking(1.6)
+                                        .tracking(1.5)
+                                        .lineLimit(1)
+                                        .minimumScaleFactor(0.85)
                                 }
-                                .foregroundStyle(Color(red: 12 / 255, green: 10 / 255, blue: 7 / 255))
+                                .foregroundStyle(CavinTheme.ivory)
                                 .frame(maxWidth: .infinity, minHeight: 50)
-                                .background(CavinTheme.brushedGoldGradient)
+                                .background(CavinTheme.gold.opacity(0.14))
                                 .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                        .stroke(CavinTheme.goldLineStrong, lineWidth: 1)
+                                )
                             }
                             .buttonStyle(.plain)
                             .padding(.top, 4)
                         }
                     }
 
-                    // Section 2: Action Button / Lock Screen Shortcut
+                    // Section 3: Action Button / Lock Screen Shortcut
                     sectionCard(
-                        badge: "02 · ONE-PRESS LAUNCH",
+                        badge: "03 · ONE-PRESS LAUNCH",
                         title: "Action Button & Shortcuts"
                     ) {
                         VStack(alignment: .leading, spacing: 10) {
-                            bullet("Cavin Card registers native iOS App Shortcuts: \"Open Executive Card\" and \"Show Scan QR\".")
-                            bullet("Assign in Settings → Action Button → Shortcut → Cavin Card (or add to your Lock Screen / Control Center) for instant access before tapping phones.")
+                            bullet("Cavin Card registers native iOS App Shortcuts: \"Tap-Beam Executive Card\" (opens Safari ready to tap), \"Open Executive Card\", and \"Show Scan QR\".")
+                            bullet("Assign in Settings → Action Button → Shortcut → Cavin Card so one button press opens our live card ready for an instant phone-to-phone tap.")
                         }
                     }
 
-                    // Section 3: Program Blank NFC Card / Phone-Back Sticker
+                    // Section 4: Program Blank NFC Card / Phone-Back Sticker
                     sectionCard(
-                        badge: "03 · SEPARATE NTAG213 / NTAG215",
-                        title: "CoreNFC Blank Tag Writer"
+                        badge: "04 · UNIVERSAL IPHONE & ANDROID TAP",
+                        title: "Blank NTAG215 Sticker / Card"
                     ) {
                         VStack(alignment: .leading, spacing: 12) {
                             Text("For zero-prompt NFC tap to both iPhone and Android from your phone, attach a separate thin anti-metal NTAG215 sticker to the back of your phone case (away from wireless charging coils) and program it here.")

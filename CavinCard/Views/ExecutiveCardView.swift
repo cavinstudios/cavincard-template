@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct ExecutiveCardView: View {
+    @Environment(\.openURL) private var openURL
     @ObservedObject var router: AppRouter
     @State private var copiedLink = false
 
@@ -101,20 +102,19 @@ struct ExecutiveCardView: View {
 
                 // Primary Share & Tap Actions
                 VStack(spacing: 10) {
-                    ShareLink(
-                        item: ExecutiveIdentity.profileURL,
-                        subject: Text("\(ExecutiveIdentity.fullName) — \(ExecutiveIdentity.company)"),
-                        message: Text("Connect with \(ExecutiveIdentity.fullName), \(ExecutiveIdentity.title) of \(ExecutiveIdentity.company).")
-                    ) {
+                    Button {
+                        openURL(ExecutiveIdentity.profileURL)
+                    } label: {
                         actionRowContent(
                             icon: "iphone.radiowaves.left.and.right",
-                            title: "AIRDROP / SHARE CARD",
-                            detail: "Tap iPhones together or send link",
+                            title: "TAP-BEAM LIVE CARD (SAFARI)",
+                            detail: "Opens in Safari — touch iPhones to beam our card",
                             trailingIcon: "arrow.up.right",
                             style: .primaryGold
                         )
                     }
-                    .accessibilityLabel("AirDrop or share Chris Cavin live executive card URL")
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Open live executive card in Safari for iPhone-to-iPhone AirDrop tap")
 
                     Button {
                         router.showQRSheet = true
@@ -129,18 +129,19 @@ struct ExecutiveCardView: View {
                     }
                     .buttonStyle(.plain)
 
-                    Button {
-                        router.showSafariPreview = true
-                    } label: {
+                    ShareLink(
+                        item: ExecutiveIdentity.profileURL,
+                        subject: Text("\(ExecutiveIdentity.fullName) — \(ExecutiveIdentity.company)"),
+                        message: Text("Connect with \(ExecutiveIdentity.fullName), \(ExecutiveIdentity.title) of \(ExecutiveIdentity.company).")
+                    ) {
                         actionRowContent(
-                            icon: "safari",
-                            title: "OPEN LIVE WEB CARD",
-                            detail: "cavinspecializedtransport.com/chris-cavin",
+                            icon: "square.and.arrow.up",
+                            title: "AIRDROP / MESSAGE CARD LINK",
+                            detail: "Send interactive obsidian-gold card directly",
                             trailingIcon: "chevron.right",
                             style: .obsidian
                         )
                     }
-                    .buttonStyle(.plain)
 
                     Button {
                         UIPasteboard.general.url = ExecutiveIdentity.profileURL
