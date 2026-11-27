@@ -14,7 +14,7 @@ struct ExecutiveCardView: View {
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 12)
-                .padding(.bottom, 32)
+                .padding(.bottom, 96)
             }
         }
     }
@@ -37,12 +37,16 @@ struct ExecutiveCardView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(ExecutiveIdentity.displayCompany)
                         .font(CavinTheme.condensed(13.5, weight: .bold))
-                        .tracking(1.9)
+                        .tracking(1.2)
                         .foregroundStyle(CavinTheme.ivory)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.82)
                     Text(ExecutiveIdentity.displayTagline)
                         .font(CavinTheme.condensed(11, weight: .semibold))
-                        .tracking(2.1)
+                        .tracking(1.8)
                         .foregroundStyle(CavinTheme.goldBright)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.85)
                 }
 
                 Spacer(minLength: 0)
@@ -104,8 +108,8 @@ struct ExecutiveCardView: View {
                     ) {
                         actionRowContent(
                             icon: "iphone.radiowaves.left.and.right",
-                            title: "AIRDROP / TAP TO SHARE CARD",
-                            detail: "Hold top near another iPhone or send link",
+                            title: "AIRDROP / SHARE CARD",
+                            detail: "Tap iPhones together or send link",
                             trailingIcon: "arrow.up.right",
                             style: .primaryGold
                         )
@@ -118,7 +122,7 @@ struct ExecutiveCardView: View {
                         actionRowContent(
                             icon: "qrcode",
                             title: "SHOW SCAN QR CODE",
-                            detail: "Auto-bright scan mode for Android & iPhone",
+                            detail: "Auto-bright QR for Android & iPhone",
                             trailingIcon: "viewfinder",
                             style: .goldFramed
                         )
@@ -130,8 +134,8 @@ struct ExecutiveCardView: View {
                     } label: {
                         actionRowContent(
                             icon: "safari",
-                            title: "OPEN LIVE CARD IN SAFARI VIEW",
-                            detail: "cavinspecializedtransport.com/chris-cavin/",
+                            title: "OPEN LIVE WEB CARD",
+                            detail: "cavinspecializedtransport.com/chris-cavin",
                             trailingIcon: "chevron.right",
                             style: .obsidian
                         )
@@ -147,8 +151,8 @@ struct ExecutiveCardView: View {
                     } label: {
                         actionRowContent(
                             icon: copiedLink ? "checkmark" : "link",
-                            title: copiedLink ? "LINK COPIED TO CLIPBOARD" : "COPY EXECUTIVE CARD LINK",
-                            detail: ExecutiveIdentity.profileURLString,
+                            title: copiedLink ? "LINK COPIED" : "COPY CARD LINK",
+                            detail: copiedLink ? "Ready to paste in Messages or Mail" : "Copy direct HTTPS profile link",
                             trailingIcon: copiedLink ? "checkmark.circle.fill" : "doc.on.doc",
                             style: .obsidian
                         )
@@ -320,14 +324,15 @@ struct ExecutiveCardView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .font(CavinTheme.condensed(15.5, weight: .bold))
-                    .tracking(1.6)
+                    .tracking(1.4)
                     .foregroundStyle(isPrimary ? darkInk : CavinTheme.ivory)
                     .lineLimit(1)
+                    .minimumScaleFactor(0.85)
                 Text(detail)
                     .font(.caption)
                     .foregroundStyle(isPrimary ? darkInk.opacity(0.82) : (style == .goldFramed ? CavinTheme.goldBright : CavinTheme.muted))
                     .lineLimit(1)
-                    .truncationMode(.middle)
+                    .minimumScaleFactor(0.82)
             }
 
             Spacer(minLength: 4)
