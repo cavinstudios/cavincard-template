@@ -26,12 +26,22 @@ final class NFCWriterService: NSObject, ObservableObject {
     private var session: NFCNDEFReaderSession?
     #endif
 
+    /// Captured on the main actor when writing begins; read only from the
+    /// nonisolated NFC delegate callbacks. Safe because the URL never changes
+    /// during a write session.
+    private nonisolated(unsafe) var writeURL: URL?
+    private nonisolated(unsafe) var writeURLString: String?
+
     func startWritingExecutiveURL() {
         #if canImport(CoreNFC)
         guard NFCNDEFReaderSession.readingAvailable else {
             state = .error("NFC writing is only available on a physical iPhone (iPhone 7 or newer). Use Share via QR or AirDrop here.")
             return
         }
+
+        // Capture on the main actor so the nonisolated delegate can use them.
+        writeURL = Brand.shared.identity.profileURL
+        writeURLString = Brand.shared.identity.profileURLString
 
         state = .scanning
         let newSession = NFCNDEFReaderSession(delegate: self, queue: nil, invalidateAfterFirstRead: false)
@@ -84,7 +94,7 @@ extension NFCWriterService: NFCNDEFReaderSessionDelegate {
             return
         }
 
-        guard let uriPayload = NFCNDEFPayload.wellKnownTypeURIPayload(url: ExecutiveIdentity.profileURL) else {
+        guard let writeURL, let uriPayload = NFCNDEFPayload.wellKnownTypeURIPayload(url: writeURL) else {
             session.invalidate(errorMessage: "Unable to build NDEF URI payload.")
             return
         }
@@ -148,11 +158,11 @@ extension NFCWriterService: NFCNDEFReaderSessionDelegate {
                             }
 
                             let verifiedURL = readMessage?.records.first?.wellKnownTypeURIPayload()?.absoluteString
-                            if verifiedURL == ExecutiveIdentity.profileURLString {
-                                session.alertMessage = "Verified! Tag programmed (unlocked) with \(ExecutiveIdentity.profileURLString)"
+                            if verifiedURL == self.writeURLString {
+                                session.alertMessage = "Verified! Tag programmed (unlocked) with \(self.writeURLString ?? "")"
                                 session.invalidate()
                                 Task { @MainActor in
-                                    self.state = .success("Programmed & verified: \(ExecutiveIdentity.profileURLString) (tag kept rewritable)")
+                                    self.state = .success("Programmed & verified: \(self.writeURLString ?? "") (tag kept rewritable)")
                                 }
                             } else {
                                 let msg = "Read-back mismatch (got \(verifiedURL ?? "empty")). Retry with a blank NTAG213/215 tag."

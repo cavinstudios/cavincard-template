@@ -1,85 +1,98 @@
 import SwiftUI
+import ContactsUI
 
 struct SetupToolsView: View {
     @ObservedObject var router: AppRouter
     @StateObject private var nfcWriter = NFCWriterService()
+    @State private var posterImage: UIImage?
+
+    private var theme: any CardTheme { Brand.shared.theme }
+    private var identity: any ClientIdentity { Brand.shared.identity }
 
     var body: some View {
         ZStack {
-            CavinTheme.backgroundGradient.ignoresSafeArea()
+            theme.backgroundGradient.ignoresSafeArea()
 
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 18) {
                     VStack(alignment: .leading, spacing: 6) {
                         Text("IPHONE TAP & NFC TOOLS")
-                            .font(CavinTheme.condensed(12, weight: .bold))
+                            .font(theme.condensed(12, weight: .bold))
                             .tracking(2.8)
-                            .foregroundStyle(CavinTheme.goldBright)
+                            .foregroundStyle(theme.accentBright)
 
                         Text("TAP-TO-SHARE SETUP")
-                            .font(CavinTheme.condensed(34, weight: .heavy))
+                            .font(theme.condensed(34, weight: .heavy))
                             .tracking(0.8)
-                            .foregroundStyle(CavinTheme.ivory)
+                            .foregroundStyle(theme.ivory)
 
                         Text("Configure native iPhone-to-iPhone proximity tap (AirDrop & NameDrop), Action Button launch, or program a separate blank NFC card/sticker.")
                             .font(.subheadline)
-                            .foregroundStyle(CavinTheme.muted)
+                            .foregroundStyle(theme.muted)
                     }
                     .padding(.top, 8)
 
-                    // Section 1: Custom Obsidian-Gold Contact Poster (Upgrades NameDrop Visuals)
+                    // Section 1: Custom Contact Poster (Upgrades NameDrop Visuals)
                     sectionCard(
                         badge: "01 · CUSTOM NAMEDROP VISUAL",
                         title: "Obsidian & Gold Contact Poster"
                     ) {
                         VStack(alignment: .leading, spacing: 12) {
-                            Text("Replace Apple's default gray NameDrop screen with our custom obsidian-and-gold Cavin Specialized Transport executive poster:")
+                            Text("Replace Apple's default gray NameDrop screen with a custom obsidian-and-gold \(identity.company) contact poster:")
                                 .font(.footnote)
-                                .foregroundStyle(CavinTheme.textSecondary)
+                                .foregroundStyle(theme.textSecondary)
 
                             HStack(spacing: 14) {
-                                Image("ContactPoster")
-                                    .resizable()
-                                    .scaledToFit()
-                                    .frame(width: 82)
-                                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                                    .overlay(
-                                        RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                            .stroke(CavinTheme.goldLineStrong, lineWidth: 1)
-                                    )
+                                if let posterImage {
+                                    Image(uiImage: posterImage)
+                                        .resizable()
+                                        .scaledToFit()
+                                        .frame(width: 82)
+                                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                                        .overlay(
+                                            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                                .stroke(theme.accentLineStrong, lineWidth: 1)
+                                        )
+                                } else {
+                                    BrandContactPosterView()
+                                        .frame(width: 82, height: 82)
+                                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                                        .overlay(
+                                            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                                .stroke(theme.accentLineStrong, lineWidth: 1)
+                                        )
+                                }
 
                                 VStack(alignment: .leading, spacing: 6) {
                                     bullet("Tap Save Poster below → tap Save Image.")
                                     bullet("Open Contacts → My Card → Contact Photo & Poster → Edit → Photos → pick this poster.")
-                                    bullet("When two iPhones tap on NameDrop, our full obsidian-gold card fills their screen.")
+                                    bullet("When two iPhones tap on NameDrop, our full card fills their screen.")
                                 }
                             }
 
-                            ShareLink(
-                                item: Image("ContactPoster"),
-                                preview: SharePreview(
-                                    "Chris Cavin — Executive Contact Poster",
-                                    image: Image("ContactPoster")
-                                )
-                            ) {
-                                HStack(spacing: 10) {
-                                    Image(systemName: "photo.badge.arrow.down")
-                                        .font(.system(size: 16, weight: .semibold))
-                                    Text("SAVE CUSTOM CONTACT POSTER TO PHOTOS")
-                                        .font(CavinTheme.condensed(14.5, weight: .bold))
-                                        .tracking(1.5)
-                                        .lineLimit(1)
-                                        .minimumScaleFactor(0.85)
+                            if let posterImage {
+                                ShareLink(
+                                    item: Image(uiImage: posterImage),
+                                    preview: SharePreview(
+                                        "\(identity.fullName) — \(identity.company) Contact Poster",
+                                        image: Image(uiImage: posterImage)
+                                    )
+                                ) {
+                                    posterSaveButton
                                 }
-                                .foregroundStyle(Color(red: 12 / 255, green: 10 / 255, blue: 7 / 255))
-                                .frame(maxWidth: .infinity, minHeight: 50)
-                                .background(CavinTheme.brushedGoldGradient)
-                                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                            } else {
+                                posterSaveButton
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                            .stroke(theme.subtleLine, lineWidth: 1)
+                                            .opacity(0.4)
+                                    )
+                                    .disabled(true)
                             }
                         }
                     }
 
-                    // Section 2: iPhone-to-iPhone Tap (Safari AirDrop & NameDrop)
+                    // Section 2: iPhone-to-iPhone Tap
                     sectionCard(
                         badge: "02 · IPHONE TO IPHONE TAP",
                         title: "Beam Live Card vs. NameDrop"
@@ -87,7 +100,7 @@ struct SetupToolsView: View {
                         VStack(alignment: .leading, spacing: 10) {
                             bullet("To open OUR interactive web card directly on their iPhone: tap 'Tap-Beam Live Card (Safari)' on tab 1, then hold the tops of both iPhones together (triggers AirDrop URL beam instead of default NameDrop).")
                             bullet("Enable Settings → General → AirDrop → Bringing Devices Together.")
-                            bullet("Save Chris's verified contact below and set it as My Card in Contacts so Lock Screen NameDrop carries our custom poster + clickable card URL.")
+                            bullet("Save \(identity.firstName)'s verified contact below and set it as My Card in Contacts so Lock Screen NameDrop carries our custom poster + clickable card URL.")
 
                             Button {
                                 router.showContactSheet = true
@@ -96,18 +109,18 @@ struct SetupToolsView: View {
                                     Image(systemName: "person.crop.circle.badge.plus")
                                         .font(.system(size: 16, weight: .semibold))
                                     Text("SAVE EXECUTIVE CONTACT FOR NAMEDROP")
-                                        .font(CavinTheme.condensed(14.5, weight: .bold))
+                                        .font(theme.condensed(14.5, weight: .bold))
                                         .tracking(1.5)
                                         .lineLimit(1)
                                         .minimumScaleFactor(0.85)
                                 }
-                                .foregroundStyle(CavinTheme.ivory)
+                                .foregroundStyle(theme.ivory)
                                 .frame(maxWidth: .infinity, minHeight: 50)
-                                .background(CavinTheme.gold.opacity(0.14))
+                                .background(theme.accent.opacity(0.14))
                                 .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                                 .overlay(
                                     RoundedRectangle(cornerRadius: 10, style: .continuous)
-                                        .stroke(CavinTheme.goldLineStrong, lineWidth: 1)
+                                        .stroke(theme.accentLineStrong, lineWidth: 1)
                                 )
                             }
                             .buttonStyle(.plain)
@@ -121,8 +134,8 @@ struct SetupToolsView: View {
                         title: "Action Button & Shortcuts"
                     ) {
                         VStack(alignment: .leading, spacing: 10) {
-                            bullet("Cavin Card registers native iOS App Shortcuts: \"Tap-Beam Executive Card\" (opens Safari ready to tap), \"Open Executive Card\", and \"Show Scan QR\".")
-                            bullet("Assign in Settings → Action Button → Shortcut → Cavin Card so one button press opens our live card ready for an instant phone-to-phone tap.")
+                            bullet("\(Bundle.main.displayName ?? "The app") registers native iOS App Shortcuts: \"Tap-Beam Live Card\" (opens Safari ready to tap), \"Open \(identity.fullName) Card\", and \"Show Scan QR\".")
+                            bullet("Assign in Settings → Action Button → Shortcut → \(Bundle.main.displayName ?? "the app") so one button press opens our live card ready for an instant phone-to-phone tap.")
                         }
                     }
 
@@ -134,22 +147,22 @@ struct SetupToolsView: View {
                         VStack(alignment: .leading, spacing: 12) {
                             Text("For zero-prompt NFC tap to both iPhone and Android from your phone, attach a separate thin anti-metal NTAG215 sticker to the back of your phone case (away from wireless charging coils) and program it here.")
                                 .font(.footnote)
-                                .foregroundStyle(CavinTheme.textSecondary)
+                                .foregroundStyle(theme.textSecondary)
 
                             HStack(alignment: .top, spacing: 10) {
                                 Image(systemName: "exclamationmark.shield.fill")
-                                    .foregroundStyle(CavinTheme.goldBright)
+                                    .foregroundStyle(theme.accentBright)
                                     .font(.system(size: 16))
                                 Text("Payment Safety: Never scan, modify, or stick an NFC tag onto a Cash App debit card. Keep payment cards completely separate.")
                                     .font(.caption)
-                                    .foregroundStyle(CavinTheme.goldBright)
+                                    .foregroundStyle(theme.accentBright)
                             }
                             .padding(10)
-                            .background(CavinTheme.gold.opacity(0.08))
+                            .background(theme.accent.opacity(0.08))
                             .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                             .overlay(
                                 RoundedRectangle(cornerRadius: 8, style: .continuous)
-                                    .stroke(CavinTheme.goldLine, lineWidth: 1)
+                                    .stroke(theme.accentLine, lineWidth: 1)
                             )
 
                             Button {
@@ -159,16 +172,16 @@ struct SetupToolsView: View {
                                     Image(systemName: "wave.3.right")
                                         .font(.system(size: 16, weight: .semibold))
                                     Text("WRITE URL TO BLANK NTAG213 / NTAG215")
-                                        .font(CavinTheme.condensed(14.5, weight: .bold))
+                                        .font(theme.condensed(14.5, weight: .bold))
                                         .tracking(1.6)
                                 }
-                                .foregroundStyle(CavinTheme.ivory)
+                                .foregroundStyle(theme.ivory)
                                 .frame(maxWidth: .infinity, minHeight: 50)
-                                .background(CavinTheme.gold.opacity(0.14))
+                                .background(theme.accent.opacity(0.14))
                                 .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                                 .overlay(
                                     RoundedRectangle(cornerRadius: 10, style: .continuous)
-                                        .stroke(CavinTheme.goldLineStrong, lineWidth: 1)
+                                        .stroke(theme.accentLineStrong, lineWidth: 1)
                                 )
                             }
                             .buttonStyle(.plain)
@@ -178,16 +191,16 @@ struct SetupToolsView: View {
                                     Image(systemName: "arrow.up.right.square")
                                         .font(.system(size: 14, weight: .semibold))
                                     Text("OPEN FREE NFC TOOLS IN APP STORE")
-                                        .font(CavinTheme.condensed(13.5, weight: .bold))
+                                        .font(theme.condensed(13.5, weight: .bold))
                                         .tracking(1.5)
                                 }
-                                .foregroundStyle(CavinTheme.goldBright)
+                                .foregroundStyle(theme.accentBright)
                                 .frame(maxWidth: .infinity, minHeight: 44)
-                                .background(CavinTheme.surface)
+                                .background(theme.surface)
                                 .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
                                 .overlay(
                                     RoundedRectangle(cornerRadius: 9, style: .continuous)
-                                        .stroke(CavinTheme.goldLine, lineWidth: 1)
+                                        .stroke(theme.accentLine, lineWidth: 1)
                                 )
                             }
 
@@ -210,22 +223,45 @@ struct SetupToolsView: View {
                 router.triggerNFCWrite = false
                 nfcWriter.startWritingExecutiveURL()
             }
+            renderPoster()
         }
+    }
+
+    private var posterSaveButton: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "photo.badge.arrow.down")
+                .font(.system(size: 16, weight: .semibold))
+            Text("SAVE CUSTOM CONTACT POSTER TO PHOTOS")
+                .font(theme.condensed(14.5, weight: .bold))
+                .tracking(1.5)
+                .lineLimit(1)
+                .minimumScaleFactor(0.85)
+        }
+        .foregroundStyle(Color(red: 12 / 255, green: 10 / 255, blue: 7 / 255))
+        .frame(maxWidth: .infinity, minHeight: 50)
+        .background(theme.brushedAccentGradient)
+        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+    }
+
+    private func renderPoster() {
+        let renderer = ImageRenderer(content: BrandContactPosterView())
+        renderer.scale = UIScreen.main.scale
+        posterImage = renderer.uiImage
     }
 
     @ViewBuilder
     private var statusBanner: some View {
         switch nfcWriter.state {
         case .idle:
-            Text("Writes https://cavinspecializedtransport.com/chris-cavin/ as a single unlocked NDEF URI record and verifies read-back.")
+            Text("Writes \(identity.profileURLString) as a single unlocked NDEF URI record and verifies read-back.")
                 .font(.caption)
-                .foregroundStyle(CavinTheme.muted)
+                .foregroundStyle(theme.muted)
         case .scanning:
             HStack(spacing: 8) {
-                ProgressView().tint(CavinTheme.goldBright)
+                ProgressView().tint(theme.accentBright)
                 Text("Hold separate blank NTAG213/215 tag to top of iPhone...")
                     .font(.caption)
-                    .foregroundStyle(CavinTheme.goldBright)
+                    .foregroundStyle(theme.accentBright)
             }
         case .success(let message):
             Label(message, systemImage: "checkmark.seal.fill")
@@ -245,38 +281,47 @@ struct SetupToolsView: View {
     ) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(badge)
-                .font(CavinTheme.condensed(11, weight: .bold))
+                .font(theme.condensed(11, weight: .bold))
                 .tracking(2.4)
-                .foregroundStyle(CavinTheme.goldBright)
+                .foregroundStyle(theme.accentBright)
 
             Text(title)
-                .font(CavinTheme.condensed(22, weight: .bold))
+                .font(theme.condensed(22, weight: .bold))
                 .tracking(0.8)
-                .foregroundStyle(CavinTheme.ivory)
+                .foregroundStyle(theme.ivory)
 
             content()
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(CavinTheme.inkElevated)
+        .background(theme.inkElevated)
         .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .stroke(CavinTheme.goldLine, lineWidth: 1)
+                .stroke(theme.accentLine, lineWidth: 1)
         )
     }
 
     private func bullet(_ text: String) -> some View {
         HStack(alignment: .top, spacing: 9) {
             Rectangle()
-                .fill(CavinTheme.gold)
+                .fill(theme.accent)
                 .frame(width: 5, height: 5)
                 .rotationEffect(.degrees(45))
                 .padding(.top, 6)
             Text(text)
                 .font(.footnote)
-                .foregroundStyle(CavinTheme.textSecondary)
+                .foregroundStyle(theme.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
+    }
+}
+
+// MARK: - Bundle display name helper
+
+extension Bundle {
+    var displayName: String? {
+        object(forInfoDictionaryKey: "CFBundleDisplayName") as? String
+            ?? object(forInfoDictionaryKey: "CFBundleName") as? String
     }
 }

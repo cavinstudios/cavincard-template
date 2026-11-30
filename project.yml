@@ -1,6 +1,6 @@
-name: CavinCard
+name: TexasJDCDivingCard
 options:
-  bundleIdPrefix: com.cavinspecializedtransport
+  bundleIdPrefix: com.texasjdcdiving
   deploymentTarget:
     iOS: "17.0"
   xcodeVersion: "16.0"
@@ -17,54 +17,54 @@ settings:
     ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
 targets:
-  CavinCard:
+  TexasJDCDivingCard:
     type: application
     platform: iOS
     sources:
       - path: CavinCard
     info:
       path: CavinCard/Info.plist
-      properties:
-        CFBundleDisplayName: Cavin Card
-        CFBundleShortVersionString: "$(MARKETING_VERSION)"
-        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
-        UILaunchScreen:
-          UIColorName: LaunchBackground
-        UIUserInterfaceStyle: Dark
-        UIApplicationSceneManifest:
-          UIApplicationSupportsMultipleScenes: false
-        UISupportedInterfaceOrientations:
-          - UIInterfaceOrientationPortrait
-        NFCReaderUsageDescription: Write the Cavin Specialized Transport executive profile URL onto a separate blank NTAG213 or NTAG215 NFC business card or sticker.
-        NSContactsUsageDescription: Save Chris Cavin's executive contact card to iOS Contacts so you can set it as My Card for Apple NameDrop.
-        CFBundleURLTypes:
-          - CFBundleURLName: com.cavinspecializedtransport.cavincard
-            CFBundleURLSchemes:
-              - cavincard
+    properties:
+      CFBundleDisplayName: "John Hadley — Texas JDC Diving"
+      CFBundleShortVersionString: "$(MARKETING_VERSION)"
+      CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+      UILaunchScreen:
+        UIColorName: LaunchBackground
+      UIUserInterfaceStyle: Dark
+      UIApplicationSceneManifest:
+        UIApplicationSupportsMultipleScenes: false
+      UISupportedInterfaceOrientations:
+        - UIInterfaceOrientationPortrait
+      NFCReaderUsageDescription: Write the Texas JDC Diving business card URL onto a separate blank NTAG213 or NTAG215 NFC business card or sticker.
+      NSContactsUsageDescription: Save John Hadley's business contact card to iOS Contacts so you can set it as My Card for Apple NameDrop.
+      CFBundleURLTypes:
+        - CFBundleURLName: com.texasjdcdiving.texasjdcdivingcard
+          CFBundleURLSchemes:
+            - texasjdcdivingcard
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.cavinspecializedtransport.cavincard
+        PRODUCT_BUNDLE_IDENTIFIER: com.texasjdcdiving.texasjdcdivingcard
         INFOPLIST_FILE: CavinCard/Info.plist
-  CavinCardTests:
+  TexasJDCDivingCardTests:
     type: bundle.unit-test
     platform: iOS
     sources:
       - path: CavinCardTests
     dependencies:
-      - target: CavinCard
+      - target: TexasJDCDivingCard
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.cavinspecializedtransport.cavincard.tests
+        PRODUCT_BUNDLE_IDENTIFIER: com.texasjdcdiving.texasjdcdivingcard.tests
         GENERATE_INFOPLIST_FILE: YES
 schemes:
-  CavinCard:
+  TexasJDCDivingCard:
     build:
       targets:
-        CavinCard: all
-        CavinCardTests: [test]
+        TexasJDCDivingCard: all
+        TexasJDCDivingCardTests: [test]
     run:
       config: Debug
     test:
       config: Debug
       targets:
-        - CavinCardTests
+        - TexasJDCDivingCardTests

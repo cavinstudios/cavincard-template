@@ -15,10 +15,10 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "04F37D6999FEABCA7E05CD58"
-               BuildableName = "CavinCard.app"
-               BlueprintName = "CavinCard"
-               ReferencedContainer = "container:CavinCard.xcodeproj">
+               BlueprintIdentifier = "42A064E8DE12690257019603"
+               BuildableName = "TexasJDCDivingCard.app"
+               BlueprintName = "TexasJDCDivingCard"
+               ReferencedContainer = "container:TexasJDCDivingCard.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
          <BuildActionEntry
@@ -29,10 +29,10 @@
             buildForAnalyzing = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "5EC88D35A6C1005236E15624"
-               BuildableName = "CavinCardTests.xctest"
-               BlueprintName = "CavinCardTests"
-               ReferencedContainer = "container:CavinCard.xcodeproj">
+               BlueprintIdentifier = "ECD0D162E1881DA47BC70858"
+               BuildableName = "TexasJDCDivingCardTests.xctest"
+               BlueprintName = "TexasJDCDivingCardTests"
+               ReferencedContainer = "container:TexasJDCDivingCard.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -46,10 +46,10 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "04F37D6999FEABCA7E05CD58"
-            BuildableName = "CavinCard.app"
-            BlueprintName = "CavinCard"
-            ReferencedContainer = "container:CavinCard.xcodeproj">
+            BlueprintIdentifier = "42A064E8DE12690257019603"
+            BuildableName = "TexasJDCDivingCard.app"
+            BlueprintName = "TexasJDCDivingCard"
+            ReferencedContainer = "container:TexasJDCDivingCard.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <Testables>
@@ -58,10 +58,10 @@
             parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "5EC88D35A6C1005236E15624"
-               BuildableName = "CavinCardTests.xctest"
-               BlueprintName = "CavinCardTests"
-               ReferencedContainer = "container:CavinCard.xcodeproj">
+               BlueprintIdentifier = "ECD0D162E1881DA47BC70858"
+               BuildableName = "TexasJDCDivingCardTests.xctest"
+               BlueprintName = "TexasJDCDivingCardTests"
+               ReferencedContainer = "container:TexasJDCDivingCard.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -82,10 +82,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "04F37D6999FEABCA7E05CD58"
-            BuildableName = "CavinCard.app"
-            BlueprintName = "CavinCard"
-            ReferencedContainer = "container:CavinCard.xcodeproj">
+            BlueprintIdentifier = "42A064E8DE12690257019603"
+            BuildableName = "TexasJDCDivingCard.app"
+            BlueprintName = "TexasJDCDivingCard"
+            ReferencedContainer = "container:TexasJDCDivingCard.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
       <CommandLineArguments>
@@ -101,10 +101,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "04F37D6999FEABCA7E05CD58"
-            BuildableName = "CavinCard.app"
-            BlueprintName = "CavinCard"
-            ReferencedContainer = "container:CavinCard.xcodeproj">
+            BlueprintIdentifier = "42A064E8DE12690257019603"
+            BuildableName = "TexasJDCDivingCard.app"
+            BlueprintName = "TexasJDCDivingCard"
+            ReferencedContainer = "container:TexasJDCDivingCard.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

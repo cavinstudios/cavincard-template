@@ -8,8 +8,8 @@ struct SafariSheet: UIViewControllerRepresentable {
         let config = SFSafariViewController.Configuration()
         config.entersReaderIfAvailable = false
         let vc = SFSafariViewController(url: url, configuration: config)
-        vc.preferredBarTintColor = UIColor(red: 8 / 255, green: 10 / 255, blue: 14 / 255, alpha: 1)
-        vc.preferredControlTintColor = UIColor(red: 231 / 255, green: 204 / 255, blue: 146 / 255, alpha: 1)
+        vc.preferredBarTintColor = UIColor(red: 11 / 255, green: 23 / 255, blue: 42 / 255, alpha: 1)
+        vc.preferredControlTintColor = UIColor(red: 20 / 255, green: 184 / 255, blue: 166 / 255, alpha: 1)
         return vc
     }
 

@@ -5,30 +5,33 @@ struct QRPresentationSheet: View {
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var brightness = BrightnessManager()
 
-    private let qrImage = QRCodeGenerator.makeQRCodeImage(for: ExecutiveIdentity.profileURLString, dimension: 720)
+    private var theme: any CardTheme { Brand.shared.theme }
+    private var identity: any ClientIdentity { Brand.shared.identity }
+
+    private let qrImage = QRCodeGenerator.makeQRCodeImage(for: Brand.shared.identity.profileURLString, dimension: 720)
 
     var body: some View {
         NavigationStack {
             ZStack {
-                CavinTheme.backgroundGradient.ignoresSafeArea()
+                theme.backgroundGradient.ignoresSafeArea()
 
                 ScrollView {
                     VStack(spacing: 22) {
                         VStack(spacing: 6) {
-                            Text(ExecutiveIdentity.displayCompany)
-                                .font(CavinTheme.condensed(13, weight: .bold))
+                            Text(identity.displayCompany)
+                                .font(theme.condensed(13, weight: .bold))
                                 .tracking(2.6)
-                                .foregroundStyle(CavinTheme.muted)
+                                .foregroundStyle(theme.muted)
 
-                            Text(ExecutiveIdentity.displayName)
-                                .font(CavinTheme.condensed(40, weight: .heavy))
+                            Text(identity.displayName)
+                                .font(theme.condensed(40, weight: .heavy))
                                 .tracking(1.0)
-                                .foregroundStyle(CavinTheme.ivory)
+                                .foregroundStyle(theme.ivory)
 
-                            Text(ExecutiveIdentity.displayTitle)
-                                .font(CavinTheme.condensed(14, weight: .bold))
+                            Text(identity.displayTitle)
+                                .font(theme.condensed(14, weight: .bold))
                                 .tracking(3.0)
-                                .foregroundStyle(CavinTheme.goldBright)
+                                .foregroundStyle(theme.accentBright)
                         }
                         .padding(.top, 8)
 
@@ -40,47 +43,47 @@ struct QRPresentationSheet: View {
                                     .scaledToFit()
                                     .frame(maxWidth: 268, maxHeight: 268)
                                     .padding(18)
-                                    .background(Color(red: 247 / 255, green: 245 / 255, blue: 240 / 255))
+                                    .background(Color.white)
                                     .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
                                     .overlay(
                                         RoundedRectangle(cornerRadius: 20, style: .continuous)
-                                            .stroke(CavinTheme.gold, lineWidth: 2)
+                                            .stroke(theme.accent, lineWidth: 2)
                                     )
                                     .shadow(color: .black.opacity(0.55), radius: 22, y: 12)
-                                    .accessibilityLabel("QR code linking to Chris Cavin executive contact card")
+                                    .accessibilityLabel("QR code linking to \(identity.fullName) contact card")
 
                                 Text("Point any iPhone or Android camera to open")
                                     .font(.subheadline)
-                                    .foregroundStyle(CavinTheme.textSecondary)
+                                    .foregroundStyle(theme.textSecondary)
 
-                                Text("cavinspecializedtransport.com/chris-cavin/")
+                                Text(identity.profileURLString)
                                     .font(.footnote.monospaced())
-                                    .foregroundStyle(CavinTheme.goldBright)
+                                    .foregroundStyle(theme.accentBright)
                             }
                         }
 
                         ShareLink(
-                            item: ExecutiveIdentity.profileURL,
-                            subject: Text("\(ExecutiveIdentity.fullName) — \(ExecutiveIdentity.company)"),
-                            message: Text("Executive digital contact card for \(ExecutiveIdentity.fullName), \(ExecutiveIdentity.title) of \(ExecutiveIdentity.company).")
+                            item: identity.profileURL,
+                            subject: Text("\(identity.fullName) — \(identity.company)"),
+                            message: Text("Digital contact card for \(identity.fullName), \(identity.title) of \(identity.company).")
                         ) {
                             HStack(spacing: 10) {
                                 Image(systemName: "square.and.arrow.up")
                                     .font(.system(size: 18, weight: .semibold))
                                 Text("AIRDROP / SHARE LINK")
-                                    .font(CavinTheme.condensed(16, weight: .bold))
+                                    .font(theme.condensed(16, weight: .bold))
                                     .tracking(2.0)
                             }
                             .foregroundStyle(Color(red: 12 / 255, green: 10 / 255, blue: 7 / 255))
                             .frame(maxWidth: .infinity, minHeight: 54)
-                            .background(CavinTheme.brushedGoldGradient)
+                            .background(theme.brushedAccentGradient)
                             .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                         }
                         .padding(.top, 4)
 
                         Text("Screen brightness boosted automatically for fast scanning.")
                             .font(.caption)
-                            .foregroundStyle(CavinTheme.muted)
+                            .foregroundStyle(theme.muted)
                     }
                     .padding(.horizontal, 24)
                     .padding(.bottom, 28)
@@ -90,8 +93,8 @@ struct QRPresentationSheet: View {
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Done") { dismiss() }
-                        .font(CavinTheme.condensed(16, weight: .bold))
-                        .foregroundStyle(CavinTheme.goldBright)
+                        .font(theme.condensed(16, weight: .bold))
+                        .foregroundStyle(theme.accentBright)
                 }
             }
         }

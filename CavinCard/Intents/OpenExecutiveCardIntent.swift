@@ -2,20 +2,20 @@ import AppIntents
 import UIKit
 
 struct TapBeamLiveCardIntent: AppIntent {
-    static var title: LocalizedStringResource = "Tap-Beam Executive Card"
-    static var description = IntentDescription("Opens Chris Cavin's live obsidian-and-gold card directly in Safari so bringing two iPhones together beams our custom web card.")
+    static var title: LocalizedStringResource = "Tap-Beam Business Card"
+    static var description = IntentDescription("Opens John Hadley's live diving business card directly in Safari so bringing two iPhones together beams our custom web card.")
     static var openAppWhenRun: Bool = true
 
     @MainActor
     func perform() async throws -> some IntentResult {
-        await UIApplication.shared.open(ExecutiveIdentity.profileURL)
+        await UIApplication.shared.open(Brand.shared.identity.profileURL)
         return .result()
     }
 }
 
-struct OpenExecutiveCardIntent: AppIntent {
-    static var title: LocalizedStringResource = "Open Chris Cavin Card"
-    static var description = IntentDescription("Opens Chris Cavin's executive digital business card for instant AirDrop tap-to-share or QR scanning.")
+struct OpenBusinessCardIntent: AppIntent {
+    static var title: LocalizedStringResource = "Open John Hadley Card"
+    static var description = IntentDescription("Opens John Hadley's digital business card for instant AirDrop tap-to-share or QR scanning.")
     static var openAppWhenRun: Bool = true
 
     @MainActor
@@ -26,9 +26,9 @@ struct OpenExecutiveCardIntent: AppIntent {
     }
 }
 
-struct ShowExecutiveQRIntent: AppIntent {
-    static var title: LocalizedStringResource = "Show Chris Cavin QR Code"
-    static var description = IntentDescription("Opens Chris Cavin's executive QR code at full brightness for instant iPhone or Android scanning.")
+struct ShowBusinessCardQRIntent: AppIntent {
+    static var title: LocalizedStringResource = "Show John Hadley QR Code"
+    static var description = IntentDescription("Opens John Hadley's business card QR code at full brightness for instant iPhone or Android scanning.")
     static var openAppWhenRun: Bool = true
 
     @MainActor
@@ -39,7 +39,7 @@ struct ShowExecutiveQRIntent: AppIntent {
     }
 }
 
-struct WriteExecutiveNFCIntent: AppIntent {
+struct WriteBlankNFCIntent: AppIntent {
     static var title: LocalizedStringResource = "Write Blank NFC Tag"
     static var description = IntentDescription("Opens the CoreNFC writer to program a separate blank NTAG213 or NTAG215 business card.")
     static var openAppWhenRun: Bool = true
@@ -52,7 +52,7 @@ struct WriteExecutiveNFCIntent: AppIntent {
     }
 }
 
-struct CavinCardShortcuts: AppShortcutsProvider {
+struct TexasJDCShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(
             intent: TapBeamLiveCardIntent(),
@@ -64,25 +64,25 @@ struct CavinCardShortcuts: AppShortcutsProvider {
             systemImageName: "iphone.radiowaves.left.and.right"
         )
         AppShortcut(
-            intent: OpenExecutiveCardIntent(),
+            intent: OpenBusinessCardIntent(),
             phrases: [
                 "Open \(.applicationName)",
-                "Share Chris Cavin card with \(.applicationName)",
+                "Share John Hadley card with \(.applicationName)",
             ],
-            shortTitle: "Open Executive Card",
+            shortTitle: "Open Business Card",
             systemImageName: "person.text.rectangle"
         )
         AppShortcut(
-            intent: ShowExecutiveQRIntent(),
+            intent: ShowBusinessCardQRIntent(),
             phrases: [
                 "Show QR code in \(.applicationName)",
-                "Scan Chris Cavin with \(.applicationName)",
+                "Scan John Hadley with \(.applicationName)",
             ],
             shortTitle: "Show Scan QR",
             systemImageName: "qrcode"
         )
         AppShortcut(
-            intent: WriteExecutiveNFCIntent(),
+            intent: WriteBlankNFCIntent(),
             phrases: [
                 "Write NFC tag in \(.applicationName)",
             ],

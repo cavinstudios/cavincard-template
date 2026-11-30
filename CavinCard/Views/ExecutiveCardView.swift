@@ -5,9 +5,12 @@ struct ExecutiveCardView: View {
     @ObservedObject var router: AppRouter
     @State private var copiedLink = false
 
+    private var theme: any CardTheme { Brand.shared.theme }
+    private var identity: any ClientIdentity { Brand.shared.identity }
+
     var body: some View {
         ZStack {
-            CavinTheme.backgroundGradient.ignoresSafeArea()
+            theme.backgroundGradient.ignoresSafeArea()
 
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 0) {
@@ -23,29 +26,25 @@ struct ExecutiveCardView: View {
     private var cardShell: some View {
         VStack(alignment: .leading, spacing: 0) {
             Rectangle()
-                .fill(CavinTheme.topEdgeGradient)
+                .fill(theme.topEdgeGradient)
                 .frame(height: 3)
 
             // Brand header
             HStack(spacing: 12) {
-                Image("CavinEmblem")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(height: 30)
-                    .shadow(color: .black.opacity(0.7), radius: 6, y: 2)
-                    .accessibilityLabel("Cavin Specialized Transport emblem")
+                BrandEmblemView()
+                    .accessibilityLabel("\(identity.displayCompany) emblem")
 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(ExecutiveIdentity.displayCompany)
-                        .font(CavinTheme.condensed(13.5, weight: .bold))
+                    Text(identity.displayCompany)
+                        .font(theme.condensed(13.5, weight: .bold))
                         .tracking(1.2)
-                        .foregroundStyle(CavinTheme.ivory)
+                        .foregroundStyle(theme.ivory)
                         .lineLimit(1)
                         .minimumScaleFactor(0.82)
-                    Text(ExecutiveIdentity.displayTagline)
-                        .font(CavinTheme.condensed(11, weight: .semibold))
+                    Text(identity.displayTagline)
+                        .font(theme.condensed(11, weight: .semibold))
                         .tracking(1.8)
-                        .foregroundStyle(CavinTheme.goldBright)
+                        .foregroundStyle(theme.accentBright)
                         .lineLimit(1)
                         .minimumScaleFactor(0.85)
                 }
@@ -54,45 +53,45 @@ struct ExecutiveCardView: View {
             }
             .padding(.horizontal, 20)
             .padding(.vertical, 15)
-            .background(CavinTheme.gold.opacity(0.05))
+            .background(theme.accent.opacity(0.05))
             .overlay(alignment: .bottom) {
-                Rectangle().fill(CavinTheme.goldLine.opacity(0.65)).frame(height: 1)
+                Rectangle().fill(theme.accentLine.opacity(0.65)).frame(height: 1)
             }
 
             VStack(alignment: .leading, spacing: 0) {
-                // Executive Identity
+                // Client Identity
                 HStack(spacing: 10) {
                     Rectangle()
-                        .fill(CavinTheme.brushedGoldGradient)
+                        .fill(theme.brushedAccentGradient)
                         .frame(width: 24, height: 1.5)
-                    Text("EXECUTIVE DIGITAL CARD")
-                        .font(CavinTheme.condensed(11.5, weight: .bold))
+                    Text("DIGITAL BUSINESS CARD")
+                        .font(theme.condensed(11.5, weight: .bold))
                         .tracking(2.8)
-                        .foregroundStyle(CavinTheme.goldBright)
+                        .foregroundStyle(theme.accentBright)
                 }
 
-                Text(ExecutiveIdentity.displayName)
-                    .font(CavinTheme.condensed(48, weight: .heavy))
+                Text(identity.displayName)
+                    .font(theme.condensed(48, weight: .heavy))
                     .tracking(0.8)
-                    .foregroundStyle(CavinTheme.ivory)
+                    .foregroundStyle(theme.ivory)
                     .padding(.top, 8)
 
-                Text(ExecutiveIdentity.displayTitle)
-                    .font(CavinTheme.condensed(15, weight: .bold))
+                Text(identity.displayTitle)
+                    .font(theme.condensed(15, weight: .bold))
                     .tracking(3.0)
-                    .foregroundStyle(CavinTheme.goldBright)
+                    .foregroundStyle(theme.accentBright)
                     .padding(.top, 2)
 
-                Text(ExecutiveIdentity.displayCompany)
-                    .font(CavinTheme.condensed(14.5, weight: .semibold))
+                Text(identity.displayCompany)
+                    .font(theme.condensed(14.5, weight: .semibold))
                     .tracking(1.8)
-                    .foregroundStyle(CavinTheme.textSecondary)
+                    .foregroundStyle(theme.textSecondary)
                     .padding(.top, 3)
 
                 Rectangle()
                     .fill(
                         LinearGradient(
-                            colors: [CavinTheme.goldLineStrong, CavinTheme.goldLine, CavinTheme.gold.opacity(0.04)],
+                            colors: [theme.accentLineStrong, theme.accentLine, theme.accent.opacity(0.04)],
                             startPoint: .leading,
                             endPoint: .trailing
                         )
@@ -103,18 +102,18 @@ struct ExecutiveCardView: View {
                 // Primary Share & Tap Actions
                 VStack(spacing: 10) {
                     Button {
-                        openURL(ExecutiveIdentity.profileURL)
+                        openURL(identity.profileURL)
                     } label: {
                         actionRowContent(
                             icon: "iphone.radiowaves.left.and.right",
                             title: "TAP-BEAM LIVE CARD (SAFARI)",
                             detail: "Opens in Safari — touch iPhones to beam our card",
                             trailingIcon: "arrow.up.right",
-                            style: .primaryGold
+                            style: .primaryAccent
                         )
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("Open live executive card in Safari for iPhone-to-iPhone AirDrop tap")
+                    .accessibilityLabel("Open live business card in Safari for iPhone-to-iPhone AirDrop tap")
 
                     Button {
                         router.showQRSheet = true
@@ -124,27 +123,27 @@ struct ExecutiveCardView: View {
                             title: "SHOW SCAN QR CODE",
                             detail: "Auto-bright QR for Android & iPhone",
                             trailingIcon: "viewfinder",
-                            style: .goldFramed
+                            style: .accentFramed
                         )
                     }
                     .buttonStyle(.plain)
 
                     ShareLink(
-                        item: ExecutiveIdentity.profileURL,
-                        subject: Text("\(ExecutiveIdentity.fullName) — \(ExecutiveIdentity.company)"),
-                        message: Text("Connect with \(ExecutiveIdentity.fullName), \(ExecutiveIdentity.title) of \(ExecutiveIdentity.company).")
+                        item: identity.profileURL,
+                        subject: Text("\(identity.fullName) — \(identity.company)"),
+                        message: Text("Connect with \(identity.fullName), \(identity.title) of \(identity.company).")
                     ) {
                         actionRowContent(
                             icon: "square.and.arrow.up",
                             title: "AIRDROP / MESSAGE CARD LINK",
-                            detail: "Send interactive obsidian-gold card directly",
+                            detail: "Send interactive card directly",
                             trailingIcon: "chevron.right",
                             style: .obsidian
                         )
                     }
 
                     Button {
-                        UIPasteboard.general.url = ExecutiveIdentity.profileURL
+                        UIPasteboard.general.url = identity.profileURL
                         withAnimation(.easeInOut(duration: 0.2)) { copiedLink = true }
                         DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
                             withAnimation(.easeInOut(duration: 0.2)) { copiedLink = false }
@@ -161,61 +160,61 @@ struct ExecutiveCardView: View {
                     .buttonStyle(.plain)
                 }
 
-                // Direct Executive Details Strip
+                // Direct Client Details Strip
                 VStack(alignment: .leading, spacing: 10) {
                     Text("DIRECT CONTACT")
-                        .font(CavinTheme.condensed(12.5, weight: .bold))
+                        .font(theme.condensed(12.5, weight: .bold))
                         .tracking(2.6)
-                        .foregroundStyle(CavinTheme.goldBright)
+                        .foregroundStyle(theme.accentBright)
 
                     HStack(spacing: 10) {
-                        Link(destination: ExecutiveIdentity.phoneURL) {
-                            compactPill(icon: "phone.fill", text: ExecutiveIdentity.phoneDisplay)
+                        Link(destination: identity.phoneURL) {
+                            compactPill(icon: "phone.fill", text: identity.phoneDisplay)
                         }
-                        Link(destination: ExecutiveIdentity.emailURL) {
+                        Link(destination: identity.emailURL) {
                             compactPill(icon: "envelope.fill", text: "Email")
                         }
                     }
 
-                    Text(ExecutiveIdentity.email)
+                    Text(identity.email)
                         .font(.footnote)
-                        .foregroundStyle(CavinTheme.muted)
+                        .foregroundStyle(theme.muted)
                 }
                 .padding(.top, 20)
                 .overlay(alignment: .top) {
-                    Rectangle().fill(CavinTheme.goldLine.opacity(0.5)).frame(height: 1).padding(.top, 10)
+                    Rectangle().fill(theme.accentLine.opacity(0.5)).frame(height: 1).padding(.top, 10)
                 }
                 .padding(.top, 10)
 
-                // Capabilities & Affiliation
+                // Capabilities & Coverage
                 VStack(alignment: .leading, spacing: 12) {
-                    Text("SPECIALIZED TRANSPORTATION")
-                        .font(CavinTheme.condensed(12.5, weight: .bold))
+                    Text("SERVICES")
+                        .font(theme.condensed(12.5, weight: .bold))
                         .tracking(2.6)
-                        .foregroundStyle(CavinTheme.goldBright)
+                        .foregroundStyle(theme.accentBright)
 
                     LazyVGrid(columns: [GridItem(.flexible(), alignment: .leading), GridItem(.flexible(), alignment: .leading)], spacing: 8) {
-                        ForEach(ExecutiveIdentity.capabilities, id: \.self) { cap in
+                        ForEach(identity.capabilities, id: \.self) { cap in
                             HStack(alignment: .center, spacing: 8) {
                                 Rectangle()
-                                    .fill(CavinTheme.gold)
+                                    .fill(theme.accent)
                                     .frame(width: 5, height: 5)
                                     .rotationEffect(.degrees(45))
                                 Text(cap)
                                     .font(.footnote)
-                                    .foregroundStyle(CavinTheme.ivory)
+                                    .foregroundStyle(theme.ivory)
                             }
                         }
                     }
 
                     VStack(alignment: .leading, spacing: 3) {
-                        Text("OPERATING COVERAGE")
-                            .font(CavinTheme.condensed(11, weight: .bold))
+                        Text("SERVICE AREA")
+                            .font(theme.condensed(11, weight: .bold))
                             .tracking(2.4)
-                            .foregroundStyle(CavinTheme.goldBright)
-                        Text(ExecutiveIdentity.coverage)
+                            .foregroundStyle(theme.accentBright)
+                        Text(identity.coverage)
                             .font(.footnote)
-                            .foregroundStyle(CavinTheme.textSecondary)
+                            .foregroundStyle(theme.textSecondary)
                     }
                     .padding(12)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -223,34 +222,36 @@ struct ExecutiveCardView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
                     .overlay(
                         RoundedRectangle(cornerRadius: 9, style: .continuous)
-                            .stroke(CavinTheme.goldLine, lineWidth: 1)
+                            .stroke(theme.accentLine, lineWidth: 1)
                     )
 
-                    HStack(spacing: 0) {
-                        Rectangle()
-                            .fill(CavinTheme.gold)
-                            .frame(width: 2)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(ExecutiveIdentity.affiliationKicker)
-                                .font(CavinTheme.condensed(10.5, weight: .semibold))
-                                .tracking(2.4)
-                                .foregroundStyle(CavinTheme.muted)
-                            Text(ExecutiveIdentity.affiliationName)
-                                .font(CavinTheme.condensed(14, weight: .bold))
-                                .tracking(1.4)
-                                .foregroundStyle(CavinTheme.ivory)
+                    if let kicker = identity.affiliationKicker, let name = identity.affiliationName {
+                        HStack(spacing: 0) {
+                            Rectangle()
+                                .fill(theme.accent)
+                                .frame(width: 2)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(kicker)
+                                    .font(theme.condensed(10.5, weight: .semibold))
+                                    .tracking(2.4)
+                                    .foregroundStyle(theme.muted)
+                                Text(name)
+                                    .font(theme.condensed(14, weight: .bold))
+                                    .tracking(1.4)
+                                    .foregroundStyle(theme.ivory)
+                            }
+                            .padding(.leading, 12)
+                            .padding(.vertical, 8)
                         }
-                        .padding(.leading, 12)
-                        .padding(.vertical, 8)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(
-                        LinearGradient(
-                            colors: [CavinTheme.gold.opacity(0.08), .clear],
-                            startPoint: .leading,
-                            endPoint: .trailing
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(
+                            LinearGradient(
+                                colors: [theme.accent.opacity(0.08), .clear],
+                                startPoint: .leading,
+                                endPoint: .trailing
+                            )
                         )
-                    )
+                    }
                 }
                 .padding(.top, 22)
             }
@@ -259,26 +260,26 @@ struct ExecutiveCardView: View {
 
             // Footer
             HStack {
-                Text(ExecutiveIdentity.displayCompany)
-                    .font(CavinTheme.condensed(11, weight: .bold))
+                Text(identity.displayCompany)
+                    .font(theme.condensed(11, weight: .bold))
                     .tracking(1.8)
-                    .foregroundStyle(CavinTheme.textSecondary)
+                    .foregroundStyle(theme.textSecondary)
                 Spacer()
-                Link("cavinspecializedtransport.com", destination: ExecutiveIdentity.websiteURL)
-                    .font(CavinTheme.condensed(11.5, weight: .bold))
+                Link(identity.websiteURLString, destination: identity.websiteURL)
+                    .font(theme.condensed(11.5, weight: .bold))
                     .tracking(1.4)
-                    .foregroundStyle(CavinTheme.goldBright)
+                    .foregroundStyle(theme.accentBright)
             }
             .padding(.horizontal, 20)
             .padding(.vertical, 14)
             .background(Color.black.opacity(0.35))
             .overlay(alignment: .top) {
-                Rectangle().fill(CavinTheme.subtleLine).frame(height: 1)
+                Rectangle().fill(theme.subtleLine).frame(height: 1)
             }
         }
         .background(
             LinearGradient(
-                colors: [CavinTheme.inkElevated, CavinTheme.ink],
+                colors: [theme.inkElevated, theme.ink],
                 startPoint: .top,
                 endPoint: .bottom
             )
@@ -286,14 +287,14 @@ struct ExecutiveCardView: View {
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .stroke(CavinTheme.goldLine, lineWidth: 1)
+                .stroke(theme.accentLine, lineWidth: 1)
         )
         .shadow(color: .black.opacity(0.6), radius: 24, y: 12)
     }
 
     private enum ActionStyle {
-        case primaryGold
-        case goldFramed
+        case primaryAccent
+        case accentFramed
         case obsidian
     }
 
@@ -305,33 +306,33 @@ struct ExecutiveCardView: View {
         trailingIcon: String,
         style: ActionStyle
     ) -> some View {
-        let isPrimary = style == .primaryGold
+        let isPrimary = style == .primaryAccent
         let darkInk = Color(red: 12 / 255, green: 10 / 255, blue: 7 / 255)
 
         HStack(spacing: 13) {
             ZStack {
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .fill(isPrimary ? darkInk.opacity(0.12) : CavinTheme.gold.opacity(0.09))
+                    .fill(isPrimary ? darkInk.opacity(0.12) : theme.accent.opacity(0.09))
                     .overlay(
                         RoundedRectangle(cornerRadius: 8, style: .continuous)
-                            .stroke(isPrimary ? darkInk.opacity(0.22) : CavinTheme.goldLine, lineWidth: 1)
+                            .stroke(isPrimary ? darkInk.opacity(0.22) : theme.accentLine, lineWidth: 1)
                     )
                 Image(systemName: icon)
                     .font(.system(size: 16, weight: .semibold))
-                    .foregroundStyle(isPrimary ? darkInk : CavinTheme.goldBright)
+                    .foregroundStyle(isPrimary ? darkInk : theme.accentBright)
             }
             .frame(width: 38, height: 38)
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
-                    .font(CavinTheme.condensed(15.5, weight: .bold))
+                    .font(theme.condensed(15.5, weight: .bold))
                     .tracking(1.4)
-                    .foregroundStyle(isPrimary ? darkInk : CavinTheme.ivory)
+                    .foregroundStyle(isPrimary ? darkInk : theme.ivory)
                     .lineLimit(1)
                     .minimumScaleFactor(0.85)
                 Text(detail)
                     .font(.caption)
-                    .foregroundStyle(isPrimary ? darkInk.opacity(0.82) : (style == .goldFramed ? CavinTheme.goldBright : CavinTheme.muted))
+                    .foregroundStyle(isPrimary ? darkInk.opacity(0.82) : (style == .accentFramed ? theme.accentBright : theme.muted))
                     .lineLimit(1)
                     .minimumScaleFactor(0.82)
             }
@@ -340,30 +341,30 @@ struct ExecutiveCardView: View {
 
             Image(systemName: trailingIcon)
                 .font(.system(size: 14, weight: .semibold))
-                .foregroundStyle(isPrimary ? darkInk : CavinTheme.gold)
+                .foregroundStyle(isPrimary ? darkInk : theme.accent)
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 12)
         .frame(maxWidth: .infinity, minHeight: 62)
         .background {
             switch style {
-            case .primaryGold:
-                CavinTheme.brushedGoldGradient
-            case .goldFramed:
+            case .primaryAccent:
+                theme.brushedAccentGradient
+            case .accentFramed:
                 LinearGradient(
-                    colors: [CavinTheme.gold.opacity(0.14), CavinTheme.gold.opacity(0.06)],
+                    colors: [theme.accent.opacity(0.14), theme.accent.opacity(0.06)],
                     startPoint: .top,
                     endPoint: .bottom
                 )
             case .obsidian:
-                CavinTheme.surface
+                theme.surface
             }
         }
         .clipShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 11, style: .continuous)
                 .stroke(
-                    isPrimary ? CavinTheme.goldPale.opacity(0.45) : (style == .goldFramed ? CavinTheme.goldLineStrong : CavinTheme.subtleLine),
+                    isPrimary ? theme.accentPale.opacity(0.45) : (style == .accentFramed ? theme.accentLineStrong : theme.subtleLine),
                     lineWidth: 1
                 )
         )
@@ -373,19 +374,19 @@ struct ExecutiveCardView: View {
         HStack(spacing: 8) {
             Image(systemName: icon)
                 .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(CavinTheme.goldBright)
+                .foregroundStyle(theme.accentBright)
             Text(text)
-                .font(CavinTheme.condensed(14.5, weight: .bold))
+                .font(theme.condensed(14.5, weight: .bold))
                 .tracking(1.2)
-                .foregroundStyle(CavinTheme.ivory)
+                .foregroundStyle(theme.ivory)
         }
         .padding(.horizontal, 14)
         .frame(maxWidth: .infinity, minHeight: 44)
-        .background(CavinTheme.surface)
+        .background(theme.surface)
         .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 9, style: .continuous)
-                .stroke(CavinTheme.subtleLine, lineWidth: 1)
+                .stroke(theme.subtleLine, lineWidth: 1)
         )
     }
 }

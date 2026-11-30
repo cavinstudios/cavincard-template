@@ -2,13 +2,20 @@ import SwiftUI
 
 @main
 struct CavinCardApp: App {
+    /// The brand this build ships as. Flip to `CavinIdentity()` / `CavinTheme()`
+    /// to build the original Cavin Specialized Transport card from the same
+    /// codebase.
     @StateObject private var router = AppRouter.shared
 
     init() {
+        // Inject the active client brand before any view loads.
+        Brand.shared.theme = DivingTheme()
+        Brand.shared.identity = JohnHadleyIdentity()
+
         let appearance = UITabBarAppearance()
         appearance.configureWithOpaqueBackground()
-        appearance.backgroundColor = UIColor(red: 8 / 255, green: 10 / 255, blue: 14 / 255, alpha: 1)
-        appearance.shadowColor = UIColor(red: 212 / 255, green: 178 / 255, blue: 114 / 255, alpha: 0.22)
+        appearance.backgroundColor = UIColor(red: 11 / 255, green: 23 / 255, blue: 42 / 255, alpha: 1)
+        appearance.shadowColor = UIColor(red: 20 / 255, green: 184 / 255, blue: 166 / 255, alpha: 0.22)
         UITabBar.appearance().standardAppearance = appearance
         UITabBar.appearance().scrollEdgeAppearance = appearance
 
@@ -35,7 +42,7 @@ struct CavinCardApp: App {
                     }
                     .tag(AppRouter.Tab.setup)
             }
-            .tint(CavinTheme.goldBright)
+            .tint(Color(UIColor(DivingTheme().accentBright)))
             .preferredColorScheme(.dark)
             .onOpenURL { url in
                 router.handleIncomingURL(url)
@@ -44,7 +51,7 @@ struct CavinCardApp: App {
                 QRPresentationSheet()
             }
             .sheet(isPresented: $router.showSafariPreview) {
-                SafariSheet(url: ExecutiveIdentity.profileURL)
+                SafariSheet(url: Brand.shared.identity.profileURL)
                     .ignoresSafeArea()
             }
             .sheet(isPresented: $router.showContactSheet) {
