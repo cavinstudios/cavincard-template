@@ -2,20 +2,22 @@ import SwiftUI
 
 @main
 struct CavinCardApp: App {
-    /// The brand this build ships as. Flip to `CavinIdentity()` / `CavinTheme()`
-    /// to build the original Cavin Specialized Transport card from the same
-    /// codebase.
+    /// The brand this build ships as. By default this is the neutral commercial
+    /// template (not tied to any person). To white-label for a specific client,
+    /// set `Brand.shared.theme = <Client>Theme()` and
+    /// `Brand.shared.identity = <Client>Identity()` here (see `TemplateIdentity`,
+    /// `JohnHadleyIdentity`, `CavinIdentity` as examples).
     @StateObject private var router = AppRouter.shared
 
     init() {
-        // Inject the active client brand before any view loads.
-        Brand.shared.theme = DivingTheme()
-        Brand.shared.identity = JohnHadleyIdentity()
+        // Default to the neutral commercial template.
+        Brand.shared.theme = TemplateTheme()
+        Brand.shared.identity = TemplateIdentity()
 
         let appearance = UITabBarAppearance()
         appearance.configureWithOpaqueBackground()
-        appearance.backgroundColor = UIColor(red: 11 / 255, green: 23 / 255, blue: 42 / 255, alpha: 1)
-        appearance.shadowColor = UIColor(red: 20 / 255, green: 184 / 255, blue: 166 / 255, alpha: 0.22)
+        appearance.backgroundColor = UIColor(red: 12 / 255, green: 17 / 255, blue: 27 / 255, alpha: 1)
+        appearance.shadowColor = UIColor(red: 22 / 255, green: 163 / 255, blue: 148 / 255, alpha: 0.22)
         UITabBar.appearance().standardAppearance = appearance
         UITabBar.appearance().scrollEdgeAppearance = appearance
 
@@ -42,7 +44,7 @@ struct CavinCardApp: App {
                     }
                     .tag(AppRouter.Tab.setup)
             }
-            .tint(Color(UIColor(DivingTheme().accentBright)))
+            .tint(Color(UIColor(TemplateTheme().accentBright)))
             .preferredColorScheme(.dark)
             .onOpenURL { url in
                 router.handleIncomingURL(url)

@@ -1,0 +1,534 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0CEA56B2BE6937B743CD8ABD /* BrightnessManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBD6228ADA211E9ED1296231 /* BrightnessManager.swift */; };
+		13DD0B429F6EE76ED75F5459 /* SafariSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85B3DABB2BECE80715BCCBF4 /* SafariSheet.swift */; };
+		1CACC75E4BAD182CBED4BAA5 /* CavinTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2F2E7ADCFC18DBE757BD77F /* CavinTheme.swift */; };
+		28999A4A62A009D447220602 /* AppRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E80CA0AB27516DA66A9838B /* AppRouter.swift */; };
+		33EDF8C89F2AC04FA40E9524 /* ClientIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA22D8D193762D31A4AF64C7 /* ClientIdentity.swift */; };
+		3C0C1DF0C92AABF4C81F610B /* CardTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92462871885B0D526726B8C0 /* CardTheme.swift */; };
+		400720CB7278D388DC10385B /* ExecutiveCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55B97A8AB9E3667C948665CB /* ExecutiveCardView.swift */; };
+		4F631EB5E0F2A26E57D9DC90 /* TemplateTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 647A4989023766A39E40D933 /* TemplateTheme.swift */; };
+		51D964450B7964657D9971D8 /* DivingTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A23A1E3FAEC787648672B706 /* DivingTheme.swift */; };
+		562CEE6D1F0D172F0D7DC5ED /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7E66DD88410A4B5DF6BAF6E9 /* Assets.xcassets */; };
+		56C3E8D2E01F458CD675A286 /* QRCodeGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = E50C0F21EF62F8908604F69B /* QRCodeGenerator.swift */; };
+		5A358A1D09E6B99037D81C8C /* CavinCardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A2D2ABB6E54CB88321489B2 /* CavinCardTests.swift */; };
+		777326BFA467A3E96DBDE9DA /* ContactImportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C42453401CA1B15A0185E8B6 /* ContactImportService.swift */; };
+		7F0A14AD9610EC6486B847ED /* JohnHadleyIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 416CD443BC561D4EB830DB46 /* JohnHadleyIdentity.swift */; };
+		802F9AECCE5DE57E977884DD /* CavinIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20E2F30EB7F6D363C067B6B /* CavinIdentity.swift */; };
+		A418F440D1194E8E272AE1B0 /* CavinCardApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8CC796537B0588BF68C0507 /* CavinCardApp.swift */; };
+		B35B29F9BB1C80F3F7BAFDD8 /* QRPresentationSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCD5AC5288F070E2743F664C /* QRPresentationSheet.swift */; };
+		C92563F5DA7188458670E304 /* OpenExecutiveCardIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4727E656816FD316012F47C /* OpenExecutiveCardIntent.swift */; };
+		E1EF9FA9238C6DC2C1B309D8 /* NFCWriterService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92F4C3C6445DEA478671A352 /* NFCWriterService.swift */; };
+		E89692066E517088218690A8 /* SetupToolsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4602B3C5843B30B6C39747F2 /* SetupToolsView.swift */; };
+		FF89505AB34476D9934A18CD /* TemplateIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 500EC4726C6DBE2D6D0414FE /* TemplateIdentity.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		FA8E9A8B8EEBD5C95BE2A570 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B35493B27C9ECC80BE29B5B0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 82CFCBCA04D713C3CCB0D6C5;
+			remoteInfo = DigitalCardTemplate;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		3A2D2ABB6E54CB88321489B2 /* CavinCardTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CavinCardTests.swift; sourceTree = "<group>"; };
+		416CD443BC561D4EB830DB46 /* JohnHadleyIdentity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JohnHadleyIdentity.swift; sourceTree = "<group>"; };
+		4602B3C5843B30B6C39747F2 /* SetupToolsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupToolsView.swift; sourceTree = "<group>"; };
+		500EC4726C6DBE2D6D0414FE /* TemplateIdentity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateIdentity.swift; sourceTree = "<group>"; };
+		55B97A8AB9E3667C948665CB /* ExecutiveCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExecutiveCardView.swift; sourceTree = "<group>"; };
+		647A4989023766A39E40D933 /* TemplateTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemplateTheme.swift; sourceTree = "<group>"; };
+		6A879B45FED8F61CED0F081F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		7E66DD88410A4B5DF6BAF6E9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		85B3DABB2BECE80715BCCBF4 /* SafariSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariSheet.swift; sourceTree = "<group>"; };
+		92462871885B0D526726B8C0 /* CardTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardTheme.swift; sourceTree = "<group>"; };
+		92F4C3C6445DEA478671A352 /* NFCWriterService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NFCWriterService.swift; sourceTree = "<group>"; };
+		9E80CA0AB27516DA66A9838B /* AppRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRouter.swift; sourceTree = "<group>"; };
+		A23A1E3FAEC787648672B706 /* DivingTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DivingTheme.swift; sourceTree = "<group>"; };
+		A4727E656816FD316012F47C /* OpenExecutiveCardIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenExecutiveCardIntent.swift; sourceTree = "<group>"; };
+		B073DB1288A51759ED93B732 /* DigitalCardTemplateTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = DigitalCardTemplateTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BCD5AC5288F070E2743F664C /* QRPresentationSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRPresentationSheet.swift; sourceTree = "<group>"; };
+		C42453401CA1B15A0185E8B6 /* ContactImportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactImportService.swift; sourceTree = "<group>"; };
+		CA22D8D193762D31A4AF64C7 /* ClientIdentity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClientIdentity.swift; sourceTree = "<group>"; };
+		CBD6228ADA211E9ED1296231 /* BrightnessManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrightnessManager.swift; sourceTree = "<group>"; };
+		D20E2F30EB7F6D363C067B6B /* CavinIdentity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CavinIdentity.swift; sourceTree = "<group>"; };
+		E50C0F21EF62F8908604F69B /* QRCodeGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRCodeGenerator.swift; sourceTree = "<group>"; };
+		F2F2E7ADCFC18DBE757BD77F /* CavinTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CavinTheme.swift; sourceTree = "<group>"; };
+		F8CC796537B0588BF68C0507 /* CavinCardApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CavinCardApp.swift; sourceTree = "<group>"; };
+		F9BAAF40F070697537EDD23F /* DigitalCardTemplate.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = DigitalCardTemplate.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1BF9DDCA88443548DE6D35EA /* Intents */ = {
+			isa = PBXGroup;
+			children = (
+				A4727E656816FD316012F47C /* OpenExecutiveCardIntent.swift */,
+			);
+			path = Intents;
+			sourceTree = "<group>";
+		};
+		2080BD26BA784915FA9687DD = {
+			isa = PBXGroup;
+			children = (
+				C11BEE79AA161E875D153D1C /* CavinCard */,
+				4A1521AE23317265585C69F7 /* CavinCardTests */,
+				F68CC072ABA2AF48E87BF88F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		4A1521AE23317265585C69F7 /* CavinCardTests */ = {
+			isa = PBXGroup;
+			children = (
+				3A2D2ABB6E54CB88321489B2 /* CavinCardTests.swift */,
+			);
+			path = CavinCardTests;
+			sourceTree = "<group>";
+		};
+		6F98892696B8ED6150FCC721 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				55B97A8AB9E3667C948665CB /* ExecutiveCardView.swift */,
+				BCD5AC5288F070E2743F664C /* QRPresentationSheet.swift */,
+				85B3DABB2BECE80715BCCBF4 /* SafariSheet.swift */,
+				4602B3C5843B30B6C39747F2 /* SetupToolsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		753F81130FCF8E8626F8319E /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				9E80CA0AB27516DA66A9838B /* AppRouter.swift */,
+				CBD6228ADA211E9ED1296231 /* BrightnessManager.swift */,
+				C42453401CA1B15A0185E8B6 /* ContactImportService.swift */,
+				92F4C3C6445DEA478671A352 /* NFCWriterService.swift */,
+				E50C0F21EF62F8908604F69B /* QRCodeGenerator.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		A94D81952865FA3ADBD3F300 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				D20E2F30EB7F6D363C067B6B /* CavinIdentity.swift */,
+				CA22D8D193762D31A4AF64C7 /* ClientIdentity.swift */,
+				416CD443BC561D4EB830DB46 /* JohnHadleyIdentity.swift */,
+				500EC4726C6DBE2D6D0414FE /* TemplateIdentity.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		C11BEE79AA161E875D153D1C /* CavinCard */ = {
+			isa = PBXGroup;
+			children = (
+				7E66DD88410A4B5DF6BAF6E9 /* Assets.xcassets */,
+				F8CC796537B0588BF68C0507 /* CavinCardApp.swift */,
+				6A879B45FED8F61CED0F081F /* Info.plist */,
+				1BF9DDCA88443548DE6D35EA /* Intents */,
+				A94D81952865FA3ADBD3F300 /* Models */,
+				753F81130FCF8E8626F8319E /* Services */,
+				D6D9B04E5B0BB10B0B15ED26 /* Theme */,
+				6F98892696B8ED6150FCC721 /* Views */,
+			);
+			path = CavinCard;
+			sourceTree = "<group>";
+		};
+		D6D9B04E5B0BB10B0B15ED26 /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				92462871885B0D526726B8C0 /* CardTheme.swift */,
+				F2F2E7ADCFC18DBE757BD77F /* CavinTheme.swift */,
+				A23A1E3FAEC787648672B706 /* DivingTheme.swift */,
+				647A4989023766A39E40D933 /* TemplateTheme.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		F68CC072ABA2AF48E87BF88F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F9BAAF40F070697537EDD23F /* DigitalCardTemplate.app */,
+				B073DB1288A51759ED93B732 /* DigitalCardTemplateTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0942146B867FA3F26E27BF70 /* DigitalCardTemplateTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F35B6333E06DAEB926E05E6D /* Build configuration list for PBXNativeTarget "DigitalCardTemplateTests" */;
+			buildPhases = (
+				33DFC0E38A6C7E7065CA0514 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B8C4E15B0B2142AEAA43DD47 /* PBXTargetDependency */,
+			);
+			name = DigitalCardTemplateTests;
+			packageProductDependencies = (
+			);
+			productName = DigitalCardTemplateTests;
+			productReference = B073DB1288A51759ED93B732 /* DigitalCardTemplateTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		82CFCBCA04D713C3CCB0D6C5 /* DigitalCardTemplate */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CB933BA719AFFD238741A5E8 /* Build configuration list for PBXNativeTarget "DigitalCardTemplate" */;
+			buildPhases = (
+				C5AD5C73B408F00C7D261027 /* Sources */,
+				60E261FB4D967E556112616E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DigitalCardTemplate;
+			packageProductDependencies = (
+			);
+			productName = DigitalCardTemplate;
+			productReference = F9BAAF40F070697537EDD23F /* DigitalCardTemplate.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B35493B27C9ECC80BE29B5B0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					0942146B867FA3F26E27BF70 = {
+						DevelopmentTeam = A8CG4FRCR6;
+						ProvisioningStyle = Automatic;
+					};
+					82CFCBCA04D713C3CCB0D6C5 = {
+						DevelopmentTeam = A8CG4FRCR6;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 6519DFDBDC669B59C0502E49 /* Build configuration list for PBXProject "DigitalCardTemplate" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 2080BD26BA784915FA9687DD;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = F68CC072ABA2AF48E87BF88F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				82CFCBCA04D713C3CCB0D6C5 /* DigitalCardTemplate */,
+				0942146B867FA3F26E27BF70 /* DigitalCardTemplateTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		60E261FB4D967E556112616E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				562CEE6D1F0D172F0D7DC5ED /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		33DFC0E38A6C7E7065CA0514 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5A358A1D09E6B99037D81C8C /* CavinCardTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C5AD5C73B408F00C7D261027 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				28999A4A62A009D447220602 /* AppRouter.swift in Sources */,
+				0CEA56B2BE6937B743CD8ABD /* BrightnessManager.swift in Sources */,
+				3C0C1DF0C92AABF4C81F610B /* CardTheme.swift in Sources */,
+				A418F440D1194E8E272AE1B0 /* CavinCardApp.swift in Sources */,
+				802F9AECCE5DE57E977884DD /* CavinIdentity.swift in Sources */,
+				1CACC75E4BAD182CBED4BAA5 /* CavinTheme.swift in Sources */,
+				33EDF8C89F2AC04FA40E9524 /* ClientIdentity.swift in Sources */,
+				777326BFA467A3E96DBDE9DA /* ContactImportService.swift in Sources */,
+				51D964450B7964657D9971D8 /* DivingTheme.swift in Sources */,
+				400720CB7278D388DC10385B /* ExecutiveCardView.swift in Sources */,
+				7F0A14AD9610EC6486B847ED /* JohnHadleyIdentity.swift in Sources */,
+				E1EF9FA9238C6DC2C1B309D8 /* NFCWriterService.swift in Sources */,
+				C92563F5DA7188458670E304 /* OpenExecutiveCardIntent.swift in Sources */,
+				56C3E8D2E01F458CD675A286 /* QRCodeGenerator.swift in Sources */,
+				B35B29F9BB1C80F3F7BAFDD8 /* QRPresentationSheet.swift in Sources */,
+				13DD0B429F6EE76ED75F5459 /* SafariSheet.swift in Sources */,
+				E89692066E517088218690A8 /* SetupToolsView.swift in Sources */,
+				FF89505AB34476D9934A18CD /* TemplateIdentity.swift in Sources */,
+				4F631EB5E0F2A26E57D9DC90 /* TemplateTheme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B8C4E15B0B2142AEAA43DD47 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 82CFCBCA04D713C3CCB0D6C5 /* DigitalCardTemplate */;
+			targetProxy = FA8E9A8B8EEBD5C95BE2A570 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		03506968DC7EE893B37FB933 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = A8CG4FRCR6;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.10;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		6FAB859BBE6D8D09C4D66A81 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = CavinCard/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cavinstudios.digitalcardtemplate;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		9E873B4605B1726045477C47 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = A8CG4FRCR6;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.10;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		B29106F610513DB6877BB168 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = CavinCard/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cavinstudios.digitalcardtemplate;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		DEB7D231DB7CA83BEAFA0CDB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cavinstudios.digitalcardtemplate.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DigitalCardTemplate.app/DigitalCardTemplate";
+			};
+			name = Release;
+		};
+		F4038AD09DD9CFBE626BB885 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cavinstudios.digitalcardtemplate.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DigitalCardTemplate.app/DigitalCardTemplate";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		6519DFDBDC669B59C0502E49 /* Build configuration list for PBXProject "DigitalCardTemplate" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				03506968DC7EE893B37FB933 /* Debug */,
+				9E873B4605B1726045477C47 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CB933BA719AFFD238741A5E8 /* Build configuration list for PBXNativeTarget "DigitalCardTemplate" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6FAB859BBE6D8D09C4D66A81 /* Debug */,
+				B29106F610513DB6877BB168 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F35B6333E06DAEB926E05E6D /* Build configuration list for PBXNativeTarget "DigitalCardTemplateTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F4038AD09DD9CFBE626BB885 /* Debug */,
+				DEB7D231DB7CA83BEAFA0CDB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = B35493B27C9ECC80BE29B5B0 /* Project object */;
+}
