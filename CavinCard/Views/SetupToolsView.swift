@@ -35,10 +35,10 @@ struct SetupToolsView: View {
                     // Section 1: Custom Contact Poster (Upgrades NameDrop Visuals)
                     sectionCard(
                         badge: "01 · CUSTOM NAMEDROP VISUAL",
-                        title: "Obsidian & Gold Contact Poster"
+                        title: "Custom Contact Poster"
                     ) {
                         VStack(alignment: .leading, spacing: 12) {
-                            Text("Replace Apple's default gray NameDrop screen with a custom obsidian-and-gold \(identity.company) contact poster:")
+                            Text("Replace Apple's default gray NameDrop screen with a custom \(identity.company) contact poster:")
                                 .font(.footnote)
                                 .foregroundStyle(theme.textSecondary)
 
@@ -237,16 +237,20 @@ struct SetupToolsView: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.85)
         }
-        .foregroundStyle(Color(red: 12 / 255, green: 10 / 255, blue: 7 / 255))
+        .foregroundStyle(theme.ink)
         .frame(maxWidth: .infinity, minHeight: 50)
         .background(theme.brushedAccentGradient)
         .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
     }
 
+    @State private var hasRenderedPoster = false
+
     private func renderPoster() {
+        guard !hasRenderedPoster else { return }
         let renderer = ImageRenderer(content: BrandContactPosterView())
         renderer.scale = UIScreen.main.scale
         posterImage = renderer.uiImage
+        hasRenderedPoster = true
     }
 
     @ViewBuilder

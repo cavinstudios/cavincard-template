@@ -307,7 +307,7 @@ struct ExecutiveCardView: View {
         style: ActionStyle
     ) -> some View {
         let isPrimary = style == .primaryAccent
-        let darkInk = Color(red: 12 / 255, green: 10 / 255, blue: 7 / 255)
+        let darkInk = theme.ink
 
         HStack(spacing: 13) {
             ZStack {

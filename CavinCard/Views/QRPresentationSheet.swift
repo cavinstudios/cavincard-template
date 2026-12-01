@@ -4,11 +4,10 @@ struct QRPresentationSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var brightness = BrightnessManager()
+    @State private var qrImage: UIImage?
 
     private var theme: any CardTheme { Brand.shared.theme }
     private var identity: any ClientIdentity { Brand.shared.identity }
-
-    private let qrImage = QRCodeGenerator.makeQRCodeImage(for: Brand.shared.identity.profileURLString, dimension: 720)
 
     var body: some View {
         NavigationStack {
@@ -74,7 +73,7 @@ struct QRPresentationSheet: View {
                                     .font(theme.condensed(16, weight: .bold))
                                     .tracking(2.0)
                             }
-                            .foregroundStyle(Color(red: 12 / 255, green: 10 / 255, blue: 7 / 255))
+                            .foregroundStyle(theme.ink)
                             .frame(maxWidth: .infinity, minHeight: 54)
                             .background(theme.brushedAccentGradient)
                             .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
@@ -99,7 +98,15 @@ struct QRPresentationSheet: View {
             }
         }
         .preferredColorScheme(.dark)
-        .onAppear { brightness.boostForScanning() }
+        .onAppear {
+            brightness.boostForScanning()
+            qrImage = QRCodeGenerator.makeQRCodeImage(
+                for: identity.profileURLString,
+                dimension: 720,
+                darkColor: theme.ink,
+                lightColor: theme.ivory
+            )
+        }
         .onDisappear { brightness.restore() }
         .onChange(of: scenePhase) { _, newPhase in
             if newPhase == .active {
