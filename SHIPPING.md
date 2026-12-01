@@ -64,6 +64,53 @@ open TexasJDCDivingCard.xcodeproj
 - **Paid Developer Account:** keep **Near Field Communication Tag Reading** enabled (built-in NFC writer).
 - **Free Personal Team:** remove the NFC capability (trash icon) — everything except the NFC writer works (tap-beam, QR, shortcuts, contact import).
 
+## Per-Client Isolation (critical — read before shipping any client)
+
+Each client ships as a **separate, isolated iOS app**. They never share an App Store listing, never share an installation, and **updating one client's app never touches another client's app.**
+
+### Why they're isolated: the Bundle Identifier
+
+iOS identifies an app by its `CFBundleIdentifier` (set in `project.yml` as `PRODUCT_BUNDLE_IDENTIFIER`). Two apps with different bundle IDs are completely separate:
+
+| Client | Bundle ID | App Store listing | Installation | Updates |
+|--------|-----------|-------------------|--------------|---------|
+| John Hadley | `com.johnhadley.texasjdcdiving` | Separate | Separate | Only John Hadley's app updates |
+| Client B | `com.clientb.app` | Separate | Separate | Only Client B's app updates |
+
+If you push an update to `com.johnhadley.texasjdcdiving`, **only phones with that exact app installed receive it.** A phone with Client B's app (`com.clientb.app`) sees nothing.
+
+### Git workflow per client (never clobber another client)
+
+The template repo (`cavinstudios/cavincard-template`, `main`) is the **clean master**. Never build a client directly on `main` and never merge one client's changes into another client's line of work.
+
+1. **Branch from `main`** for each client:
+   ```bash
+   git fetch --prune
+   git switch --no-track -c mac/john-hadley origin/main
+   ```
+2. **Make client-specific changes only on that branch:**
+   - `project.yml`: new `PRODUCT_BUNDLE_IDENTIFIER`, `bundleIdPrefix`, target/scheme name, URL scheme
+   - `CavinCard/Info.plist`: new `CFBundleDisplayName`
+   - `CavinCard/CavinCardApp.swift`: `Brand.shared.theme = <Client>Theme()` / `Brand.shared.identity = <Client>Identity()`
+   - New files: `CavinCard/Models/<Client>Identity.swift`, `CavinCard/Theme/<Client>Theme.swift`
+   - New icon: replace `AppIcon-1024.png`, run `xcodegen generate`
+3. **Commit on the client branch**, then push the client branch:
+   ```bash
+   git push -u origin mac/john-hadley
+   ```
+4. **Build & submit from the client branch** — each client gets its own Xcode archive and its own App Store Connect record.
+
+**Never:**
+- Push Client A's bundle ID or identity into Client B's branch
+- Build two clients from the same working tree without switching branches
+- Commit client-specific data (bundle ID, URLs, contact info) to `main`
+
+`main` stays clean and generic (the `TemplateIdentity` / `TemplateTheme` neutral build). Every real client lives on its own branch.
+
+### App Store Connect
+
+Create a **separate app record** for each client in App Store Connect, using that client's bundle ID. Do not reuse one app record across clients — that would cause the exact update collisions you want to avoid.
+
 ## Shipment checklist (App Store / real-life release)
 
 Before selling and shipping a client's app, complete these:
