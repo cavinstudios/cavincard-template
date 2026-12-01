@@ -1,0 +1,164 @@
+fastlane_version "2.222.0"
+
+default_platform(:ios)
+
+platform :ios do
+  # ---------------------------------------------------------------------------
+  # Per-client build lane.
+  # Usage: bundle exec fastlane ios build_client client_id:"john-hadley" bundle_id:"com.johnhadley.texasjdcdiving" display_name:"John Hadley — Texas JDC Diving" url_scheme:"texasjdcdivingcard"
+  # ---------------------------------------------------------------------------
+  desc "Build and archive a white-label client app for TestFlight / App Store"
+  lane :build_client do |options|
+    client_id = options[:client_id] || UI.input("Client ID (e.g. john-hadley): ")
+    bundle_id = options[:bundle_id] || UI.input("Bundle ID (e.g. com.johnhadley.texasjdcdiving): ")
+    display_name = options[:display_name] || UI.input("Display name: ")
+    url_scheme = options[:url_scheme] || UI.input("URL scheme (e.g. texasjdcdivingcard): ")
+    team_id = options[:team_id] || ENV["APPLE_TEAM_ID"] || UI.input("Apple Team ID: ")
+
+    UI.message("Building white-label client: #{client_id}")
+    UI.message("Bundle ID: #{bundle_id}")
+    UI.message("Display name: #{display_name}")
+    UI.message("URL scheme: #{url_scheme}")
+
+    # 1. Switch to the client's git branch
+    ensure_git_branch(branch: "mac/#{client_id}")
+
+    # 2. Update project.yml with client-specific values
+    update_project_yml(
+      client_id: client_id,
+      bundle_id: bundle_id,
+      display_name: display_name,
+      url_scheme: url_scheme,
+      team_id: team_id
+    )
+
+    # 3. Update Info.plist with client-specific values
+    update_info_plist(
+      client_id: client_id,
+      bundle_id: bundle_id,
+      display_name: display_name,
+      url_scheme: url_scheme
+    )
+
+    # 4. Regenerate the Xcode project
+    sh("xcodegen generate")
+
+    # 5. Build and archive
+    build_app(
+      scheme: "#{client_id.gsub("-", "_").capitalize}Card",
+      configuration: "Release",
+      export_method: "app-store",
+      output_directory: "./build",
+      output_name: "#{client_id}.ipa",
+      xcodebuild_extra_arguments: [
+        "PRODUCT_BUNDLE_IDENTIFIER=#{bundle_id}",
+        "DEVELOPMENT_TEAM=#{team_id}"
+      ]
+    )
+
+    # 6. Upload to TestFlight
+    upload_to_testflight(
+      app_identifier: bundle_id,
+      skip_submission: true,
+      changelog: "White-label build for #{client_id}"
+    )
+
+    UI.success("Client #{client_id} built and uploaded to TestFlight!")
+  end
+
+  # ---------------------------------------------------------------------------
+  # Run unit tests
+  # ---------------------------------------------------------------------------
+  desc "Run unit tests"
+  lane :test do
+    run_tests(
+      scheme: "DigitalCardTemplate",
+      device: "iPhone 17",
+      output_types: "html,junit",
+      output_directory: "./fastlane/test_output"
+    )
+  end
+
+  # ---------------------------------------------------------------------------
+  # Verify build succeeds
+  # ---------------------------------------------------------------------------
+  desc "Verify the project builds cleanly"
+  lane :verify_build do
+    sh("xcodegen generate")
+    build_app(
+      scheme: "DigitalCardTemplate",
+      configuration: "Debug",
+      output_directory: "./build",
+      output_name: "DigitalCardTemplate.app",
+      build_path: "./build"
+    )
+    UI.success("Build verified successfully!")
+  end
+
+  # ---------------------------------------------------------------------------
+  # Helper: update project.yml for a client
+  # ---------------------------------------------------------------------------
+  desc "Update project.yml with client values (internal helper)"
+  private_lane :update_project_yml do |options|
+    client_id = options[:client_id]
+    bundle_id = options[:bundle_id]
+    display_name = options[:display_name]
+    url_scheme = options[:url_scheme]
+    team_id = options[:team_id]
+
+    target_name = client_id.split("-").map(&:capitalize).join + "Card"
+
+    # Read current project.yml
+    yml_path = "project.yml"
+    content = File.read(yml_path)
+
+    # Replace name
+    content = content.gsub(/^name: .*$/, "name: #{target_name}")
+    content = content.gsub(/^  bundleIdPrefix: .*$/, "  bundleIdPrefix: #{bundle_id.split(".")[0..-2].join(".")}")
+    content = content.gsub(/^    PRODUCT_BUNDLE_IDENTIFIER: .*$/, "    PRODUCT_BUNDLE_IDENTIFIER: #{bundle_id}")
+    content = content.gsub(/^    DEVELOPMENT_TEAM: .*$/, "    DEVELOPMENT_TEAM: #{team_id}")
+    content = content.gsub(/^      CFBundleDisplayName: .*$/, "      CFBundleDisplayName: \"#{display_name}\"")
+    content = content.gsub(/^          CFBundleURLName: .*$/, "          CFBundleURLName: #{bundle_id}")
+    content = content.gsub(/^            - .*card$/, "            - #{url_scheme}")
+
+    File.write(yml_path, content)
+    UI.message("Updated project.yml for #{client_id}")
+  end
+
+  # ---------------------------------------------------------------------------
+  # Helper: update Info.plist for a client
+  # ---------------------------------------------------------------------------
+  desc "Update Info.plist with client values (internal helper)"
+  private_lane :update_info_plist do |options|
+    client_id = options[:client_id]
+    bundle_id = options[:bundle_id]
+    display_name = options[:display_name]
+    url_scheme = options[:url_scheme]
+
+    plist_path = "CavinCard/Info.plist"
+    content = File.read(plist_path)
+
+    content = content.gsub(/<string>[^<]*<\/string>/) do |match|
+      # Replace display name and URL scheme placeholders
+      match
+    end
+
+    # For Info.plist we use PlistBuddy or a simple string replace
+    # The CFBundleDisplayName and URL scheme need updating
+    content = content.gsub(
+      /<key>CFBundleDisplayName<\/key>\s*<string>.*<\/string>/,
+      "<key>CFBundleDisplayName</key>\n\t<string>#{display_name}</string>"
+    )
+    content = content.gsub(
+      /<key>CFBundleURLName<\/key>\s*<string>.*<\/string>/,
+      "<key>CFBundleURLName</key>\n\t\t<string>#{bundle_id}</string>"
+    )
+    content = content.gsub(
+      /<string>.*card<\/string>/,
+      "<string>#{url_scheme}</string>"
+    )
+
+    File.write(plist_path, content)
+    UI.message("Updated Info.plist for #{client_id}")
+  end
+end

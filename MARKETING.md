@@ -104,6 +104,32 @@ See `SHIPPING.md` for the complete checklist.
 
 ---
 
+## Quick Start: Marketing in 5 Steps
+
+1. **Open the project**: `open DigitalCardTemplate.xcodeproj` in Xcode
+2. **Run on simulator/device**: Select iPhone 17, press Cmd+R
+3. **Capture screenshots**: Card tab + Setup tab at iPhone 14/15/16 Pro sizes (use these for App Store listings)
+4. **Set up a client branch**: `git switch --no-track -c mac/<client> origin/main`
+5. **White-label**: Set their bundle ID, identity, theme, icon — then submit to App Store Connect
+
+---
+
+## App Preview Screenshots Needed
+
+App Store listings require screenshots. Since AI image-generation credits are depleted, capture these directly from the running app:
+
+| Screenshot | View | Device Size |
+|------------|------|-------------|
+| Card preview | Tab 1 — Executive Card | iPhone 15 Pro (390×844) |
+| Setup preview | Tab 2 — Tap & NFC Setup | iPhone 15 Pro (390×844) |
+| QR sheet | Show Scan QR modal | iPhone 15 Pro (390×844) |
+| iPad version | Either tab | iPad Pro (2048×2732) |
+
+Run the app in Xcode, use **Cmd+Shift+4** (macOS) or the simulator's **File → Save Screen Shot** to capture each view.
+
+---
+
 ## Repository
 
 `https://github.com/cavinstudios/cavincard-template` — branch `main` is the clean commercial template. Each client ships from their own branch, never touching another client's app.
+
