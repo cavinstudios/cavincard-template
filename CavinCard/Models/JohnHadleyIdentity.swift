@@ -41,6 +41,6 @@ struct JohnHadleyIdentity: ClientIdentity {
         "Underwater Photography",
     ]
 
-    let affiliationKicker = nil as String?
-    let affiliationName = nil as String?
+    let affiliationKicker: String? = nil
+    let affiliationName: String? = nil
 }

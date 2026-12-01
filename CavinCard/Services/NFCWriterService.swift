@@ -32,10 +32,10 @@ final class NFCWriterService: NSObject, ObservableObject {
     private nonisolated(unsafe) var writeURL: URL?
     private nonisolated(unsafe) var writeURLString: String?
 
-    func startWritingExecutiveURL() {
+    func startWritingClientURL() {
         #if canImport(CoreNFC)
         guard NFCNDEFReaderSession.readingAvailable else {
-            state = .error("NFC writing is only available on a physical iPhone (iPhone 7 or newer). Use Share via QR or AirDrop here.")
+            state = .error("NFC writing is only available on a physical iPhone (iPhone 7 or newer). Use Share via QR or AirDrop from this screen instead.")
             return
         }
 
@@ -77,7 +77,7 @@ extension NFCWriterService: NFCNDEFReaderSessionDelegate {
             } else if case .scanning = self.state {
                 let raw = error.localizedDescription
                 if raw.lowercased().contains("entitlement") || raw.lowercased().contains("capability") {
-                    self.state = .error("In-app CoreNFC requires a paid Apple Developer account. Tap 'Open Free NFC Tools in App Store' above to write blank NTAG213/215 tags right now.")
+                    self.state = .error("In-app CoreNFC requires a paid Apple Developer account. Use the free NFC Tools app from the App Store link below to write blank NTAG213/215 tags instead.")
                 } else {
                     self.state = .error(raw)
                 }

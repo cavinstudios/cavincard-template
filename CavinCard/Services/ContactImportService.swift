@@ -97,6 +97,7 @@ enum BrandEmblemRenderer {
 }
 
 /// Standalone brand emblem view (used by views and the contact service).
+/// Neutral geometric badge design suitable for any client brand.
 struct BrandEmblemView: View {
     private var theme: any CardTheme { Brand.shared.theme }
     var body: some View {
@@ -105,38 +106,14 @@ struct BrandEmblemView: View {
                 .stroke(theme.accentLineStrong, lineWidth: 2)
             Circle()
                 .fill(Color.white.opacity(0.03))
-            // Wave path
-            Path { path in
-                let w: CGFloat = 30
-                let h: CGFloat = 30
-                path.move(to: CGPoint(x: 0, y: h * 0.55))
-                path.addCurve(
-                    to: CGPoint(x: w * 0.5, y: h * 0.55),
-                    control1: CGPoint(x: w * 0.25, y: h * 0.85),
-                    control2: CGPoint(x: w * 0.35, y: h * 0.25)
-                )
-                path.addCurve(
-                    to: CGPoint(x: w, y: h * 0.55),
-                    control1: CGPoint(x: w * 0.65, y: h * 0.85),
-                    control2: CGPoint(x: w * 0.75, y: h * 0.25)
-                )
-            }
-            .stroke(theme.accent, lineWidth: 2.5)
-            // Simple diver figure: head + body + fins
-            Path { path in
-                let cx: CGFloat = 15
-                let headY: CGFloat = 12
-                path.addEllipse(in: CGRect(x: cx - 4, y: headY - 4, width: 8, height: 8))
-                path.move(to: CGPoint(x: cx, y: headY + 4))
-                path.addLine(to: CGPoint(x: cx, y: headY + 12))
-                path.move(to: CGPoint(x: cx - 4, y: headY + 7))
-                path.addLine(to: CGPoint(x: cx + 4, y: headY + 7))
-                path.move(to: CGPoint(x: cx - 3, y: headY + 12))
-                path.addLine(to: CGPoint(x: cx - 6, y: headY + 15))
-                path.move(to: CGPoint(x: cx + 3, y: headY + 12))
-                path.addLine(to: CGPoint(x: cx + 6, y: headY + 15))
-            }
-            .stroke(theme.accentBright, lineWidth: 1.5)
+            // Inner accent ring
+            Circle()
+                .stroke(theme.accent, lineWidth: 2.5)
+                .padding(4)
+            // Center dot mark
+            Circle()
+                .fill(theme.accentBright)
+                .frame(width: 4, height: 4)
         }
         .frame(width: 30, height: 30)
     }

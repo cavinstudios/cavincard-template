@@ -28,8 +28,3 @@ protocol CardTheme {
     // Typography
     func condensed(_ size: CGFloat, weight: Font.Weight) -> Font
 }
-
-/// The active client's theme, set by each `@main` app target before its views load.
-enum Theme {
-    static var current: any CardTheme = CavinTheme()
-}

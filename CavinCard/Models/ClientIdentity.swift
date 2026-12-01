@@ -43,11 +43,12 @@ protocol ClientIdentity {
 }
 
 /// The active client brand, shared across views and services. Set once by the
-/// `@main` entry point before views load.
+/// `@main` entry point before views load. Defaults to the neutral commercial
+/// template — not tied to any specific person.
 @MainActor
 final class Brand: ObservableObject {
     static let shared = Brand()
 
-    var theme: any CardTheme = DivingTheme()
-    var identity: any ClientIdentity = JohnHadleyIdentity()
+    var theme: any CardTheme = TemplateTheme()
+    var identity: any ClientIdentity = TemplateIdentity()
 }

@@ -15,8 +15,14 @@ final class AppRouter: ObservableObject {
     @Published var showContactSheet = false
     @Published var triggerNFCWrite = false
 
+    /// Derives the app's custom URL scheme from the active client's profile URL,
+    /// so each white-label client responds to its own scheme (e.g. `texasjdcdivingcard`).
+    var urlScheme: String {
+        Brand.shared.identity.profileURL.scheme?.lowercased() ?? "digitalcard"
+    }
+
     func handleIncomingURL(_ url: URL) {
-        guard url.scheme?.lowercased() == "cavincard" else { return }
+        guard url.scheme?.lowercased() == urlScheme else { return }
         switch url.host?.lowercased() {
         case "qr":
             selectedTab = .card

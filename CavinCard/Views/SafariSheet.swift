@@ -4,12 +4,14 @@ import SwiftUI
 struct SafariSheet: UIViewControllerRepresentable {
     let url: URL
 
+    private var theme: any CardTheme { Brand.shared.theme }
+
     func makeUIViewController(context: Context) -> SFSafariViewController {
         let config = SFSafariViewController.Configuration()
         config.entersReaderIfAvailable = false
         let vc = SFSafariViewController(url: url, configuration: config)
-        vc.preferredBarTintColor = UIColor(red: 11 / 255, green: 23 / 255, blue: 42 / 255, alpha: 1)
-        vc.preferredControlTintColor = UIColor(red: 20 / 255, green: 184 / 255, blue: 166 / 255, alpha: 1)
+        vc.preferredBarTintColor = UIColor(theme.ink)
+        vc.preferredControlTintColor = UIColor(theme.accentBright)
         return vc
     }
 

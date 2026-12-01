@@ -108,7 +108,7 @@ struct SetupToolsView: View {
                                 HStack(spacing: 10) {
                                     Image(systemName: "person.crop.circle.badge.plus")
                                         .font(.system(size: 16, weight: .semibold))
-                                    Text("SAVE EXECUTIVE CONTACT FOR NAMEDROP")
+                                    Text("SAVE CONTACT FOR NAMEDROP")
                                         .font(theme.condensed(14.5, weight: .bold))
                                         .tracking(1.5)
                                         .lineLimit(1)
@@ -166,7 +166,7 @@ struct SetupToolsView: View {
                             )
 
                             Button {
-                                nfcWriter.startWritingExecutiveURL()
+                                nfcWriter.startWritingClientURL()
                             } label: {
                                 HStack(spacing: 10) {
                                     Image(systemName: "wave.3.right")
@@ -215,13 +215,13 @@ struct SetupToolsView: View {
         .onChange(of: router.triggerNFCWrite) { _, shouldTrigger in
             if shouldTrigger {
                 router.triggerNFCWrite = false
-                nfcWriter.startWritingExecutiveURL()
+                nfcWriter.startWritingClientURL()
             }
         }
         .onAppear {
             if router.triggerNFCWrite {
                 router.triggerNFCWrite = false
-                nfcWriter.startWritingExecutiveURL()
+                nfcWriter.startWritingClientURL()
             }
             renderPoster()
         }
