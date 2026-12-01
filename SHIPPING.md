@@ -1,44 +1,42 @@
-# Texas JDC Diving Card — Shipment & White-Label Guide
+# Digital Card Template — Shipment & White-Label Guide
 
-This repo is now a **white-label executive digital business card app**. The same codebase ships as any number of branded iOS apps — currently configured for **John Hadley / Texas JDC Diving** (`texasjdcdiving.com`), with the original **Chris Cavin / Cavin Specialized Transport** client preserved for reference.
+This repo is a **white-label iOS digital business card app**. The same codebase ships as any number of branded client apps — each as a separate, isolated App Store listing. The default build is a neutral commercial template (not tied to any person).
 
-## What this is (real-life product model)
+## What the App Does
 
-The app is a native iOS companion that wraps a client's live web business card. It provides:
+- **Tap-to-Beam Live Card** — opens the client's web card in Safari; two iPhones held together (iOS 17+ "Bringing Devices Together") beam the card via AirDrop.
+- **Auto-Bright Scan QR** — full-screen QR that boosts screen brightness for iPhone/Android scanning, then restores brightness.
+- **NameDrop Contact Importer** — one-tap save of the client's verified contact into iOS Contacts, settable as **My Card** so Lock Screen NameDrop shows a custom poster + clickable URL.
+- **Action Button / Siri Shortcuts** — "Tap-Beam Live Card," "Open Business Card," "Show QR Code," "Write Blank NFC Tag."
+- **CoreNFC Blank Tag Writer** — programs separate rewritable NTAG213/NTAG215 cards or phone-back stickers with the client's URL, verifies read-back, includes payment-card safety warnings.
 
-- **Tap-Beam Live Card** — opens the client's web card in Safari so two iPhones held together beam the card via AirDrop ("Bringing Devices Together").
-- **Auto-Bright QR sheet** — full-screen QR that boosts screen brightness for iPhone/Android camera scanning, then restores brightness.
-- **NameDrop Contact Importer** — one-tap save of the client's verified contact into iOS Contacts, settable as **My Card** so Lock Screen NameDrop shows the custom poster + clickable card URL.
-- **Action Button / Siri Shortcuts** — "Tap-Beam Business Card", "Open Business Card", "Show Scan QR", "Write Blank NFC Tag".
-- **CoreNFC Blank Tag Writer** — programs a separate blank NTAG213/NTAG215 card or anti-metal phone-back sticker with the client's URL, keeps it unlocked, and verifies read-back. Includes payment-card safety warnings.
-
-Business model: sell a branded build of this app to each client, with their identity, theme, and live card URL wired in.
-
-## How to rebrand for a new client (the sellable part)
+## How to Rebrand for a New Client
 
 To ship a new client's app, add **two files** and flip one line — no view code changes:
 
-1. **`CavinCard/Models/<Client>Identity.swift`** — a `ClientIdentity` conformance with the client's name, title, company, phone, email, URLs, service area, capabilities. See `JohnHadleyIdentity.swift` as the template.
+1. **`CavinCard/Models/<Client>Identity.swift`** — `ClientIdentity` conformance (name, title, company, phone, email, URLs, service area, capabilities). See `JohnHadleyIdentity.swift` / `CavinIdentity.swift` as templates.
 
-2. **`CavinCard/Theme/<Client>Theme.swift`** — a `CardTheme` conformance with the client's colors and gradients. See `DivingTheme.swift` (ocean navy + teal) as the template.
+2. **`CavinCard/Theme/<Client>Theme.swift`** — `CardTheme` conformance (colors, gradients, typography). See `DivingTheme.swift` / `CavinTheme.swift` / `TemplateTheme.swift`.
 
-3. In **`CavinCardApp.swift`** `init()`, set:
+3. In **`CavinCard/CavinCardApp.swift`** `init()`, set:
    ```swift
    Brand.shared.theme = <Client>Theme()
    Brand.shared.identity = <Client>Identity()
    ```
 
-4. Update `project.yml` / `Info.plist`:
-   - `PRODUCT_BUNDLE_IDENTIFIER` → `com.<client>.<client>card`
+4. Update `project.yml` / `CavinCard/Info.plist`:
+   - `PRODUCT_BUNDLE_IDENTIFIER` → `com.<client>.<clientapp>` (critical for isolation)
+   - `bundleIdPrefix` → `com.<client>`
+   - Target / scheme name → `<Client>Card`
    - `CFBundleDisplayName` → client name
-   - URL scheme → `<client>card`
+   - URL scheme → derived from client profile URL scheme
    - `NFCReaderUsageDescription` / `NSContactsUsageDescription` → client name
 
-5. Update `CavinCardTests.swift` to assert the new client's constants.
+5. Replace app icon: `AppIcon-1024.png` with the client's 1024×1024 PNG, then `xcodegen generate`.
 
-The original **Cavin** client remains intact under `CavinIdentity` / `CavinTheme` — flip `Brand.shared` to those to rebuild Chris Cavin's app from the same codebase.
+6. Update `CavinCardTests.swift` to assert the new client's constants.
 
-## Build, test, and run
+## Build, Test, and Run
 
 Requires Xcode 16+, iOS 17+ deployment target.
 
@@ -47,56 +45,49 @@ Requires Xcode 16+, iOS 17+ deployment target.
 xcodegen generate
 
 # Build for simulator
-xcodebuild -scheme TexasJDCDivingCard \
+xcodebuild -scheme DigitalCardTemplate \
   -destination 'platform=iOS Simulator,name=iPhone 17' \
   -configuration Debug build
 
 # Run unit tests
-xcodebuild -scheme TexasJDCDivingCard \
+xcodebuild -scheme DigitalCardTemplate \
   -destination 'platform=iOS Simulator,name=iPhone 17' \
   -configuration Debug test
 
 # Open in Xcode (to sign & run on a physical iPhone)
-open TexasJDCDivingCard.xcodeproj
+open DigitalCardTemplate.xcodeproj
 ```
 
 - Select target → **Signing & Capabilities** → choose your Apple Team.
 - **Paid Developer Account:** keep **Near Field Communication Tag Reading** enabled (built-in NFC writer).
-- **Free Personal Team:** remove the NFC capability (trash icon) — everything except the NFC writer works (tap-beam, QR, shortcuts, contact import).
+- **Free Personal Team:** remove the NFC capability — everything except the NFC writer works.
 
 ## Per-Client Isolation (critical — read before shipping any client)
 
 Each client ships as a **separate, isolated iOS app**. They never share an App Store listing, never share an installation, and **updating one client's app never touches another client's app.**
 
-### Why they're isolated: the Bundle Identifier
+### Why: Bundle Identifier
 
-iOS identifies an app by its `CFBundleIdentifier` (set in `project.yml` as `PRODUCT_BUNDLE_IDENTIFIER`). Two apps with different bundle IDs are completely separate:
+iOS identifies an app by its `CFBundleIdentifier`. Two apps with different bundle IDs are completely separate:
 
 | Client | Bundle ID | App Store listing | Installation | Updates |
 |--------|-----------|-------------------|--------------|---------|
 | John Hadley | `com.johnhadley.texasjdcdiving` | Separate | Separate | Only John Hadley's app updates |
 | Client B | `com.clientb.app` | Separate | Separate | Only Client B's app updates |
 
-If you push an update to `com.johnhadley.texasjdcdiving`, **only phones with that exact app installed receive it.** A phone with Client B's app (`com.clientb.app`) sees nothing.
+### Git Workflow Per Client
 
-### Git workflow per client (never clobber another client)
+The template repo (`cavinstudios/cavincard-template`, `main`) is the **clean master**. Never build a client directly on `main`; never merge one client's changes into another client's line of work.
 
-The template repo (`cavinstudios/cavincard-template`, `main`) is the **clean master**. Never build a client directly on `main` and never merge one client's changes into another client's line of work.
-
-1. **Branch from `main`** for each client:
+1. **Branch from `main`:**
    ```bash
    git fetch --prune
-   git switch --no-track -c mac/john-hadley origin/main
+   git switch --no-track -c mac/<client> origin/main
    ```
-2. **Make client-specific changes only on that branch:**
-   - `project.yml`: new `PRODUCT_BUNDLE_IDENTIFIER`, `bundleIdPrefix`, target/scheme name, URL scheme
-   - `CavinCard/Info.plist`: new `CFBundleDisplayName`
-   - `CavinCard/CavinCardApp.swift`: `Brand.shared.theme = <Client>Theme()` / `Brand.shared.identity = <Client>Identity()`
-   - New files: `CavinCard/Models/<Client>Identity.swift`, `CavinCard/Theme/<Client>Theme.swift`
-   - New icon: replace `AppIcon-1024.png`, run `xcodegen generate`
-3. **Commit on the client branch**, then push the client branch:
+2. **Make client-specific changes only on that branch** (bundle ID, display name, identity/theme files, icon).
+3. **Commit on the client branch, push the client branch:**
    ```bash
-   git push -u origin mac/john-hadley
+   git push -u origin mac/<client>
    ```
 4. **Build & submit from the client branch** — each client gets its own Xcode archive and its own App Store Connect record.
 
@@ -105,46 +96,41 @@ The template repo (`cavinstudios/cavincard-template`, `main`) is the **clean mas
 - Build two clients from the same working tree without switching branches
 - Commit client-specific data (bundle ID, URLs, contact info) to `main`
 
-`main` stays clean and generic (the `TemplateIdentity` / `TemplateTheme` neutral build). Every real client lives on its own branch.
+`main` stays clean and generic (`TemplateIdentity` / `TemplateTheme`). Every real client lives on its own branch.
 
 ### App Store Connect
 
-Create a **separate app record** for each client in App Store Connect, using that client's bundle ID. Do not reuse one app record across clients — that would cause the exact update collisions you want to avoid.
+Create a **separate app record** for each client using that client's bundle ID. Do not reuse one app record across clients.
 
-## Shipment checklist (App Store / real-life release)
-
-Before selling and shipping a client's app, complete these:
+## Shipment Checklist
 
 | Item | Status | Notes |
 |------|--------|-------|
 | Code builds cleanly | ✅ | `xcodebuild build` succeeds |
 | Unit tests pass | ✅ | 5 tests, 0 failures |
-| Custom **App Icon** (1024×1024 PNG) | ❌ **NEEDED** | Currently uses the legacy Cavin icon asset. You must replace `CavinCard/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png` with the client's icon, then `xcodegen generate`. I cannot create image assets (image-generation credits depleted) — obtain the client's logo/icon and add it here. |
-| Launch screen color | ✅ | `LaunchBackground` = deep navy (`LaunchBackground.colorset`) |
-| App Store screenshots (6.5" + 5.5") | ❌ | Capture from the simulator/device at authority viewports |
-| App description, keywords, category | ❌ | Write in App Store Connect |
-| Privacy Policy URL | ❌ | Required (app handles contacts, NFC, URLs) |
+| Default **App Icon** present | ✅ | Template icon generated (`AppIcon-1024.png`) |
+| Client app icon (per client) | ❌ **NEEDED** | Replace `AppIcon-1024.png` with client's 1024×1024 PNG, then `xcodegen generate` |
+| Launch screen color | ✅ | `LaunchBackground` = deep slate |
+| App Store screenshots | ❌ | Capture from simulator/device at iPhone 14/15/16 Pro sizes |
+| App description, keywords, category | ❌ | Write in App Store Connect (see `MARKETING.md`) |
+| Privacy Policy URL | ❌ | Required by Apple (app handles contacts, NFC, URLs) |
 | NFC + Contacts usage strings | ✅ | In `Info.plist`, client-specific |
 | TestFlight / App Store Connect upload | ❌ | Via Xcode or Transporter after signing |
-| Per-client build/release automation | ❌ | Consider `fastlane` or a CI pipeline (GitHub Actions) that runs `xcodegen` + `xcodebuild` per client identity |
+| Per-client build automation | ❌ | Consider `fastlane` or GitHub Actions per client |
 
-### App icon (required before shipping)
+## Marketing
 
-The app icon is the only hard image dependency. Place the client's `1024×1024` PNG at:
-```
-CavinCard/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png
-```
-then regenerate: `xcodegen generate`. All other graphics (emblem, contact poster) are drawn programmatically in SwiftUI — no image files needed.
+See `MARKETING.md` for product positioning, target audience, pricing model, and sales copy.
 
-## Architecture summary
+## Architecture Summary
 
-- `Brand` (`@MainActor` singleton) — holds the active `theme` (`any CardTheme`) and `identity` (`any ClientIdentity`). Views and services read `Brand.shared.theme` / `Brand.shared.identity`.
-- `ClientIdentity` protocol — one conformance per client (name, contact, URLs, capabilities, service area).
-- `CardTheme` protocol — one conformance per client (colors, gradients, typography).
-- `BrandEmblemView` / `BrandContactPosterView` — programmatic SwiftUI drawings used as the contact photo and poster share image (no bundled image assets).
-- Original Cavin client preserved as `CavinIdentity` / `CavinTheme` for multi-client proof-of-concept.
+- `Brand` (`@MainActor` singleton) — holds active `theme` / `identity`. Views and services read `Brand.shared.theme` / `Brand.shared.identity`.
+- `ClientIdentity` protocol — one conformance per client.
+- `CardTheme` protocol — one conformance per client.
+- `BrandEmblemView` / `BrandContactPosterView` — programmatic SwiftUI drawings (no bundled image dependencies).
+- Neutral template build on `main`; example clients (John Hadley, Chris Cavin) preserved as reference.
 
-## Repository notes
+## Repository Notes
 
 - Git branch: `mac/texas-jdc-diving-card` (Mac machine namespace per the multi-machine protocol).
 - Do not commit to `main` directly; integrate via PR into `main` (operator approval).
